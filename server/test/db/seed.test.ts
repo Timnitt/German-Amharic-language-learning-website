@@ -9,8 +9,10 @@ import { LEVELS } from '../../src/validation.js'
 
 describe('seedData content', () => {
   it('has the amount of content the README promises', () => {
-    expect(vocabulary.length).toBeGreaterThanOrEqual(1000)
-    expect(lessons.length).toBeGreaterThanOrEqual(22)
+    expect(vocabulary.length).toBeGreaterThanOrEqual(1150)
+    expect(vocabulary.filter((v) => v.level === 'B2').length).toBeGreaterThanOrEqual(200)
+    expect(lessons.length).toBeGreaterThanOrEqual(26)
+    expect(lessons.filter((l) => l.level === 'A2').length).toBeGreaterThanOrEqual(8)
   })
 
   it('uses only valid levels', () => {
