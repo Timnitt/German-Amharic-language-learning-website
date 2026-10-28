@@ -2181,4 +2181,277 @@ export const lessons: LessonSeed[] = [
 - Die Person, **die** den Antrag gestellt hat, muss warten.
   (ማመልከቻ ያቀረበው ሰው መጠበቅ አለበት።)`,
   },
+  {
+    slug: 'imperative',
+    title: 'ትእዛዝ እና ትሁት ጥያቄ',
+    subtitle: 'Imperativ — Komm! Kommt! Kommen Sie!',
+    level: 'A2',
+    category: 'ሰዋስው (Grammar)',
+    content: `በአማርኛ "ና!"፣ "ኑ!" እና "ይምጡ!" እንላለን — ለአንድ ሰው፣ ለብዙ ሰዎች እና በአክብሮት የተለያየ ቅርፅ አለ። ጀርመንኛም እንደዚሁ ሦስት የትእዛዝ (Imperativ) ቅርፆች አሉት። ትእዛዝ ለመመሪያ፣ ለምክር እና ለትሁት ጥያቄ ያገለግላል።
+
+## ሦስቱ ቅርፆች
+
+| ለማን? | አሠራር | ምሳሌ |
+|-------|--------|------|
+| du (አንተ/አንቺ) | የ du ቅርፅ፣ ያለ du እና ያለ -st | **Komm!** (ና!/ነይ!) |
+| ihr (እናንተ) | የ ihr ቅርፅ፣ ያለ ihr | **Kommt!** (ኑ!) |
+| Sie (እርስዎ) | የ Sie ቅርፅ + Sie | **Kommen Sie!** (ይምጡ!) |
+
+## የ du ቅርፅ እንዴት ይሠራል?
+
+ከ du ቅርፅ du እና መጨረሻውን -st ያስወግዱ፦
+
+- du kommst → **Komm!**
+- du machst → **Mach!**
+- du schreibst → **Schreib!**
+
+የግሡ ሥር በ -t ወይም -d ካለቀ -e ይጨመራል፦
+
+- du arbeitest → **Arbeite!**
+- du wartest → **Warte!**
+
+e ወደ i ወይም ie የሚቀየርባቸው ግሦች ለውጡን ይይዛሉ፦
+
+- du sprichst → **Sprich!**
+- du gibst → **Gib!**
+- du liest → **Lies!** (ሥሩ በ -s ስለሚያልቅ -t ብቻ ይወገዳል)
+
+ä ያላቸው ግሦች ግን umlaut ያጣሉ፦
+
+- du fährst → **Fahr!**
+- du schläfst → **Schlaf gut!**
+
+## ተነጣይ ግሦች
+
+ቅድመ-ቅጥያው (Präfix) ወደ መጨረሻ ይሄዳል፦
+
+- aufstehen → **Steh auf!** — ተነስ!
+- anrufen → **Ruf mich an!** — ደውልልኝ!
+- hereinkommen → **Kommen Sie herein!** — ይግቡ!
+
+## sein — ልዩ ግሥ
+
+| du | ihr | Sie |
+|----|-----|-----|
+| **Sei** ruhig! | **Seid** ruhig! | **Seien Sie** ruhig! |
+
+## በትህትና መጠየቅ
+
+ትእዛዝ ቀጥተኛ ሊሰማ ስለሚችል ብዙ ጊዜ **bitte** ይጨመራል፦
+
+- **Hilf mir bitte!** — እባክህ እርዳኝ!
+- **Warten Sie bitte einen Moment.** — እባክዎ ትንሽ ይጠብቁ።
+- **Mach bitte das Fenster zu.** — እባክህ መስኮቱን ዝጋ።
+
+## ማስታወሻ
+
+በአማርኛ ትእዛዝ ግሡ መጨረሻ ላይ ይመጣል (መስኮቱን **ዝጋ**)። በጀርመንኛ ግን ግሡ **መጀመሪያ** ቦታ ላይ ይመጣል (**Mach** das Fenster zu)።
+
+## ልምምድ
+
+ግሡን በቅንፍ ውስጥ ላለው ሰው ወደ ትእዛዝ ቀይሩት፦
+
+- (du) kommen → **Komm!**
+- (ihr) leise sein → **Seid leise!**
+- (Sie) Platz nehmen → **Nehmen Sie Platz!**
+- (du) das Buch lesen → **Lies das Buch!**
+- (du) früh aufstehen → **Steh früh auf!**
+- (ihr) die Hausaufgaben machen → **Macht die Hausaufgaben!**
+- (du) mir helfen → **Hilf mir!**
+- (Sie) das Formular ausfüllen → **Füllen Sie das Formular aus!**`,
+  },
+  {
+    slug: 'future-tense-werden',
+    title: 'የወደፊት ጊዜ',
+    subtitle: 'Futur I — werden + Infinitiv',
+    level: 'A2',
+    category: 'ሰዋስው (Grammar)',
+    content: `በአማርኛ ስለወደፊቱ ስንናገር ብዙ ጊዜ የአሁን ጊዜ ቅርፅ እንጠቀማለን፦ "ነገ እመጣለሁ"። ጀርመንኛም ተመሳሳይ ነው — ብዙ ጊዜ **Präsens + የጊዜ ቃል** በቂ ነው። ዕቅድን፣ ቃል መግባትን ወይም ግምትን ለማጉላት ግን **Futur I** እንጠቀማለን።
+
+## አሠራሩ፦ werden + Infinitiv
+
+**werden** ሁለተኛ ቦታ ላይ፣ ዋናው ግሥ (Infinitiv) መጨረሻ ላይ ይቀመጣል — ልክ እንደ ሞዳል ግሦች።
+
+| ተውላጠ-ስም | werden | ምሳሌ |
+|-----------|--------|------|
+| ich | werde | Ich **werde** Deutsch **lernen**. |
+| du | wirst | Du **wirst** es **schaffen**. |
+| er/sie/es | wird | Sie **wird** morgen **kommen**. |
+| wir | werden | Wir **werden** im Mai **umziehen**. |
+| ihr | werdet | Ihr **werdet** viel **lernen**. |
+| sie/Sie | werden | Sie **werden** uns **besuchen**. |
+
+## መቼ ይጠቀማሉ?
+
+### ዕቅድ እና ውሳኔ
+
+- **Ich werde nächstes Jahr eine Ausbildung machen.** — በሚቀጥለው ዓመት የሙያ ስልጠና እወስዳለሁ።
+
+### ቃል መግባት
+
+- **Ich werde dich anrufen.** — እደውልልሃለሁ (ቃል እገባለሁ)።
+
+### ግምት (ከ wohl ወይም bestimmt ጋር)
+
+- **Er wird wohl krank sein.** — ምናልባት ታሞ ይሆናል።
+- **Sie wird bestimmt zu Hause sein.** — በእርግጠኝነት ቤት ትሆናለች።
+
+## Präsens ወይስ Futur?
+
+የጊዜ ቃል (morgen, nächste Woche, bald) ካለ Präsens በቂ ነው፤ ትርጉሙ አንድ ነው፦
+
+- **Morgen gehe ich zum Arzt.** = **Morgen werde ich zum Arzt gehen.** — ነገ ወደ ሐኪም እሄዳለሁ።
+
+## ጥንቃቄ፦ werden ብቻውን
+
+werden ያለ ሌላ ግሥ ሲመጣ "መሆን / መለወጥ" ማለት ነው — ይህ Futur አይደለም፦
+
+- **Ich werde Ärztin.** — ሐኪም እሆናለሁ።
+- **Es wird kalt.** — እየቀዘቀዘ ነው።
+
+## በጥገኛ ዓረፍተ-ነገር
+
+በጥገኛ ዓረፍተ-ነገር ውስጥ werden ወደ መጨረሻ ይሄዳል፦
+
+- Ich glaube, dass es morgen regnen **wird**. — ነገ የሚዘንብ ይመስለኛል።
+
+## ልምምድ
+
+ዓረፍተ-ነገሩን ወደ Futur I ቀይሩት፦
+
+- Ich lerne jeden Tag. → **Ich werde jeden Tag lernen.**
+- Wir besuchen dich. → **Wir werden dich besuchen.**
+- Er findet eine Arbeit. → **Er wird eine Arbeit finden.**
+- Du bestehst die Prüfung. → **Du wirst die Prüfung bestehen.**
+- Ihr zieht nach Wien. → **Ihr werdet nach Wien ziehen.**
+- Sie kommen später. → **Sie werden später kommen.**
+- Es regnet morgen. → **Es wird morgen regnen.**`,
+  },
+  {
+    slug: 'connectors-deshalb-trotzdem',
+    title: 'ዓረፍተ-ነገሮችን ማያያዝ',
+    subtitle: 'und, aber, denn, sondern — deshalb, trotzdem',
+    level: 'A2',
+    category: 'ሰዋስው (Grammar)',
+    content: `ሁለት ዋና ዓረፍተ-ነገሮችን (Hauptsätze) ለማያያዝ ሁለት ዓይነት ቃላት አሉ። ልዩነታቸው **የግሡ ቦታ** ነው።
+
+## ዓይነት 1፦ ቦታ 0 — ቅደም ተከተሉ አይለወጥም
+
+**und, aber, oder, denn, sondern** ቦታ አይይዙም ("ቦታ 0")። ከእነሱ በኋላ መደበኛ ዓረፍተ-ነገር ይመጣል፦ ባለቤት፣ ከዚያ ግሥ።
+
+| ቃል | ትርጉም | ምሳሌ |
+|-----|--------|------|
+| **und** | እና | Ich koche **und** du deckst den Tisch. (እኔ አበስላለሁ፤ አንተ ጠረጴዛውን ታዘጋጃለህ።) |
+| **aber** | ግን | Die Wohnung ist schön, **aber** sie ist teuer. (ቤቱ ውብ ነው፤ ግን ውድ ነው።) |
+| **oder** | ወይም | Kommst du heute **oder** kommst du morgen? (ዛሬ ትመጣለህ ወይስ ነገ?) |
+| **denn** | ምክንያቱም | Ich bleibe zu Hause, **denn** ich bin krank. (ቤት እቆያለሁ፤ ምክንያቱም ታምሜያለሁ።) |
+| **sondern** | ...ሳይሆን (ከ nicht/kein በኋላ) | Ich komme nicht aus Kenia, **sondern** aus Äthiopien. (ከኬንያ ሳይሆን ከኢትዮጵያ ነኝ።) |
+
+## ዓይነት 2፦ ቦታ 1 — ግሡ ወዲያው ይከተላል
+
+**deshalb, trotzdem, dann, außerdem** ቦታ 1ን ይይዛሉ። ግሡ ሁለተኛ ቦታ ላይ መቆየት ስላለበት **ግሥ፣ ከዚያ ባለቤት** ይመጣል፦
+
+| ቃል | ትርጉም | ምሳሌ |
+|-----|--------|------|
+| **deshalb** | ስለዚህ | Ich bin krank, **deshalb bleibe ich** zu Hause. (ታምሜያለሁ፤ ስለዚህ ቤት እቆያለሁ።) |
+| **trotzdem** | ቢሆንም | Es regnet, **trotzdem gehen wir** spazieren. (እየዘነበ ነው፤ ቢሆንም ለእግር ጉዞ እንወጣለን።) |
+| **dann** | ከዚያ | Ich frühstücke, **dann fahre ich** zur Arbeit. (ቁርስ እበላለሁ፤ ከዚያ ወደ ሥራ እሄዳለሁ።) |
+| **außerdem** | በተጨማሪ | Die Wohnung ist groß, **außerdem ist sie** billig. (ቤቱ ትልቅ ነው፤ በተጨማሪም ርካሽ ነው።) |
+
+## denn ወይስ weil?
+
+ሁለቱም "ምክንያቱም" ማለት ናቸው፤ የግሡ ቦታ ግን ይለያያል፦
+
+- ..., **denn** ich **bin** krank. — ግሡ ሁለተኛ ቦታ
+- ..., **weil** ich krank **bin**. — ግሡ መጨረሻ ላይ (የ B1 ትምህርቱን "ተያያዥ ዓረፍተ-ነገሮች" ይመልከቱ)
+
+## ማስታወሻ
+
+በአማርኛ "ስለዚህ" ወይም "ቢሆንም" ሲመጣ የቃላቱ ቅደም ተከተል አይለወጥም። በጀርመንኛ ግን deshalb ወይም trotzdem ዓረፍተ-ነገሩን ሲጀምሩ ግሡ ወዲያው ይከተላል፦ **deshalb bleibe ich** ትክክል ነው፤ "deshalb ich bleibe" ስህተት ነው።
+
+## ማጠቃለያ
+
+| ቦታ | ቃላት | ቅደም ተከተል |
+|-----|------|------------|
+| ቦታ 0 | und, aber, oder, denn, sondern | ቃል + ባለቤት + ግሥ |
+| ቦታ 1 | deshalb, trotzdem, dann, außerdem | ቃል + ግሥ + ባለቤት |
+
+## ልምምድ
+
+ሁለቱን ዓረፍተ-ነገሮች በቅንፍ ውስጥ ባለው ቃል አያይዙ፦
+
+- Ich bin müde. Ich gehe ins Bett. (deshalb) → Ich bin müde, **deshalb gehe ich** ins Bett.
+- Ich lerne Deutsch. Ich arbeite in Zürich. (denn) → Ich lerne Deutsch, **denn ich arbeite** in Zürich.
+- Das Essen ist teuer. Es schmeckt gut. (aber) → Das Essen ist teuer, **aber es schmeckt** gut.
+- Er hat keine Zeit. Er hilft mir. (trotzdem) → Er hat keine Zeit, **trotzdem hilft er** mir.
+- Ich trinke keinen Kaffee. Ich trinke Tee. (sondern) → Ich trinke keinen Kaffee, **sondern** Tee.
+- Ich kaufe ein. Ich koche. (dann) → Ich kaufe ein, **dann koche ich**.`,
+  },
+  {
+    slug: 'position-verbs-stellen-stehen',
+    title: 'ማስቀመጥ እና መገኘት',
+    subtitle: 'stellen/stehen, legen/liegen, hängen — Wohin? oder Wo?',
+    level: 'A2',
+    category: 'ሰዋስው (Grammar)',
+    content: `በአማርኛ ለሁሉም ነገር "አስቀመጥኩት" እና "እዚያ አለ" እንላለን። ጀርመንኛ ግን አንድ ነገር **እንዴት** እንደተቀመጠ ይለያል — ቆሞ፣ ተጋድሞ ወይስ ተሰቅሎ። ከዚህ ጋር ተለዋዋጭ መስተዋድዶች (in, auf, an, neben, ...) Akkusativ ወይም Dativ ይወስዳሉ።
+
+## ሁለት ዓይነት ግሦች
+
+| ድርጊት (Wohin? → Akkusativ) | ሁኔታ (Wo? → Dativ) | ለምን ዓይነት ነገር? |
+|---------------------------|------------------|-----------------|
+| **stellen** (ማቆም) | **stehen** (ቆሞ መሆን) | ቀጥ ብሎ የሚቆም፦ ጠርሙስ፣ ወንበር፣ መብራት |
+| **legen** (ማጋደም) | **liegen** (ተጋድሞ መሆን) | ተጋድሞ የሚቀመጥ፦ መጽሐፍ፣ ስልክ፣ ቁልፍ |
+| **hängen** (መስቀል) | **hängen** (ተሰቅሎ መሆን) | የሚሰቀል፦ ሥዕል፣ ጃኬት |
+| **setzen** (ማስቀመጥ) | **sitzen** (ተቀምጦ መሆን) | ሰው፦ ልጅ፣ እንግዳ |
+
+## ድርጊት → Akkusativ
+
+ግሡ እንቅስቃሴን ያሳያል፤ ጥያቄው **Wohin?** (ወዴት?) ነው፦
+
+- Ich **stelle** die Flasche **auf den** Tisch. — ጠርሙሱን ጠረጴዛው ላይ አቆማለሁ።
+- Ich **lege** das Buch **auf den** Tisch. — መጽሐፉን ጠረጴዛው ላይ አስቀምጣለሁ።
+- Ich **hänge** das Bild **an die** Wand. — ሥዕሉን ግድግዳው ላይ እሰቅላለሁ።
+
+## ሁኔታ → Dativ
+
+ግሡ ቦታን ያሳያል፤ ጥያቄው **Wo?** (የት?) ነው፦
+
+- Die Flasche **steht auf dem** Tisch. — ጠርሙሱ ጠረጴዛው ላይ ቆሟል።
+- Das Buch **liegt auf dem** Tisch. — መጽሐፉ ጠረጴዛው ላይ አለ።
+- Das Bild **hängt an der** Wand. — ሥዕሉ ግድግዳው ላይ ተሰቅሏል።
+
+## የአርቲክል ለውጥ
+
+| | der | die | das |
+|---|-----|-----|-----|
+| Akkusativ (Wohin?) | auf **den** Tisch | an **die** Wand | in **das** (ins) Regal |
+| Dativ (Wo?) | auf **dem** Tisch | an **der** Wand | in **dem** (im) Regal |
+
+## ያለፈ ጊዜ (Perfekt)
+
+| ድርጊት | ሁኔታ |
+|-------|------|
+| hat gestellt | hat gestanden |
+| hat gelegt | hat gelegen |
+| hat gehängt | hat gehangen |
+| hat gesetzt | hat gesessen |
+
+በደቡብ ጀርመን፣ በኦስትሪያ እና በስዊዘርላንድ ሁኔታን የሚገልጹት ግሦች ብዙ ጊዜ sein ይወስዳሉ፦ **ist** gestanden, **ist** gelegen, **ist** gesessen።
+
+## ማስታወሻ
+
+በአማርኛ "አስቀመጥኩ" ለሁሉም ይሠራል። በጀርመንኛ ግን ነገሩ እንዴት እንዳለ ማሰብ ያስፈልጋል፦ ጠርሙስ ይቆማል (**steht**)፣ ስልክ ይጋደማል (**liegt**)።
+
+## ልምምድ
+
+ትክክለኛውን ግሥ እና አርቲክል ይምረጡ፦
+
+- Das Handy ___ auf ___ Tisch. → Das Handy **liegt** auf **dem** Tisch.
+- Ich ___ die Tasse in ___ Schrank. → Ich **stelle** die Tasse in **den** Schrank.
+- Die Jacke ___ an ___ Tür. → Die Jacke **hängt** an **der** Tür.
+- Er ___ den Schlüssel auf ___ Kommode. → Er **legt** den Schlüssel auf **die** Kommode.
+- Die Lampe ___ neben ___ Bett. → Die Lampe **steht** neben **dem** Bett.
+- Wir ___ das Foto an ___ Wand. → Wir **hängen** das Foto an **die** Wand.
+- Das Kind ___ auf ___ Sofa. → Das Kind **sitzt** auf **dem** Sofa.`,
+  },
 ]
