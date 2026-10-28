@@ -1,39 +1,56 @@
 import { all, run, batch } from './db.js'
-import { vocabulary, lessons } from './seedData.js'
+import { vocabulary, lessons, type LessonSeed, type VocabSeed } from './seedData.js'
+import { diffSeed, lessonHash, vocabHash, type SeedDiff, type SyncRow } from './seedSync.js'
 import bcrypt from 'bcryptjs'
 
-// Inserts seed entries that aren't in the DB yet, matched by german word / lesson title,
-// so new content reaches existing databases. Edits to existing entries are not applied.
-export async function seedDatabase(): Promise<void> {
-  const existingWords = new Set(
-    (await all<{ german: string }>('SELECT german FROM vocabulary')).map((r) => r.german),
-  )
-  const newWords = vocabulary.filter((v) => !existingWords.has(v.german))
-  if (newWords.length > 0) {
-    await batch(
-      newWords.map((v) => ({
-        sql: `INSERT INTO vocabulary (german, amharic, pronunciation, level, category, example_de, example_am)
-              VALUES (@german, @amharic, @pronunciation, @level, @category, @example_de, @example_am)`,
-        args: { ...v } as Record<string, unknown>,
-      })),
-    )
-    console.log(`Seeded ${newWords.length} vocabulary entries`)
-  }
+interface SeedContent {
+  vocabulary: VocabSeed[]
+  lessons: LessonSeed[]
+}
 
-  const existingTitles = new Set(
-    (await all<{ title: string }>('SELECT title FROM lessons')).map((r) => r.title),
-  )
-  const newLessons = lessons.filter((l) => !existingTitles.has(l.title))
-  if (newLessons.length > 0) {
-    await batch(
-      newLessons.map((l) => ({
-        sql: `INSERT INTO lessons (title, subtitle, level, category, content)
-              VALUES (@title, @subtitle, @level, @category, @content)`,
-        args: { ...l } as Record<string, unknown>,
-      })),
-    )
-    console.log(`Seeded ${newLessons.length} lessons`)
-  }
+function report(diff: SeedDiff<unknown>, label: string): void {
+  if (diff.inserts.length > 0) console.log(`Seeded ${diff.inserts.length} ${label}`)
+  if (diff.updates.length > 0) console.log(`Updated ${diff.updates.length} ${label}`)
+  if (diff.orphans > 0) console.log(`${diff.orphans} ${label} in DB but not in seed (kept)`)
+}
+
+// Syncs seed content into the DB. Vocabulary is matched by german word, lessons by slug.
+// New entries are inserted; entries whose seed fields changed (by hash) are updated in
+// place so ids, progress and lesson completions are kept. Nothing is ever deleted.
+export async function seedDatabase(content: SeedContent = { vocabulary, lessons }): Promise<void> {
+  const vocabRows = await all<SyncRow>('SELECT id, german AS key, seed_hash FROM vocabulary')
+  const vocabDiff = diffSeed(content.vocabulary, vocabRows, (v) => v.german, vocabHash)
+  await batch([
+    ...vocabDiff.inserts.map((v) => ({
+      sql: `INSERT INTO vocabulary (german, amharic, pronunciation, level, category, example_de, example_am, seed_hash)
+            VALUES (@german, @amharic, @pronunciation, @level, @category, @example_de, @example_am, @seed_hash)`,
+      args: { ...v, seed_hash: vocabHash(v) } as Record<string, unknown>,
+    })),
+    ...vocabDiff.updates.map(({ id, entry, hash }) => ({
+      sql: `UPDATE vocabulary SET amharic = @amharic, pronunciation = @pronunciation, level = @level,
+              category = @category, example_de = @example_de, example_am = @example_am, seed_hash = @seed_hash
+            WHERE id = @id`,
+      args: { ...entry, seed_hash: hash, id } as Record<string, unknown>,
+    })),
+  ])
+  report(vocabDiff, 'vocabulary entries')
+
+  const lessonRows = await all<SyncRow>('SELECT id, slug AS key, seed_hash FROM lessons')
+  const lessonDiff = diffSeed(content.lessons, lessonRows, (l) => l.slug, lessonHash)
+  await batch([
+    ...lessonDiff.inserts.map((l) => ({
+      sql: `INSERT INTO lessons (slug, title, subtitle, level, category, content, seed_hash)
+            VALUES (@slug, @title, @subtitle, @level, @category, @content, @seed_hash)`,
+      args: { ...l, seed_hash: lessonHash(l) } as Record<string, unknown>,
+    })),
+    ...lessonDiff.updates.map(({ id, entry, hash }) => ({
+      sql: `UPDATE lessons SET title = @title, subtitle = @subtitle, level = @level,
+              category = @category, content = @content, seed_hash = @seed_hash
+            WHERE id = @id`,
+      args: { ...entry, seed_hash: hash, id } as Record<string, unknown>,
+    })),
+  ])
+  report(lessonDiff, 'lessons')
 
   const hash = bcrypt.hashSync(process.env.DEMO_PASSWORD || 'demo1234', 10)
   await run(

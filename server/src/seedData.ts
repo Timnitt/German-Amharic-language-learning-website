@@ -1013,6 +1013,8 @@ export const vocabulary: VocabSeed[] = [
   { german: 'die Klimaanlage', amharic: 'ኤርኮን/ማቀዝቀዣ', pronunciation: 'ዲ ክሊማአንላገ', level: 'B1', category: 'house', example_de: 'Die Klimaanlage kühlt den Raum.', example_am: 'ኤርኮኑ ክፍሉን ያቀዘቅዛል።' },
 ]
 export interface LessonSeed {
+  // Stable key used to sync edits to existing databases. Never change it once published.
+  slug: string
   title: string
   subtitle: string
   level: 'A1' | 'A2' | 'B1' | 'B2'
@@ -1022,6 +1024,7 @@ export interface LessonSeed {
 
 export const lessons: LessonSeed[] = [
   {
+    slug: 'sentence-structure',
     title: 'የጀርመንኛ ዓረፍተ-ነገር አወቃቀር',
     subtitle: 'Der Satzbau — ግሡ ሁልጊዜ ሁለተኛ ቦታ ላይ',
     level: 'A1',
@@ -1051,6 +1054,7 @@ export const lessons: LessonSeed[] = [
 | ጥገኛ ዓረፍተ-ነገር (Nebensatz) | መጨረሻ ቦታ |`,
   },
   {
+    slug: 'articles-der-die-das',
     title: 'የጀርመንኛ አርቲክሎች — Der, Die, Das',
     subtitle: 'የስም ጾታን በቀላሉ ማስታወስ',
     level: 'A1',
@@ -1079,6 +1083,7 @@ export const lessons: LessonSeed[] = [
 አዲስ ቃል ሲማሩ ሁልጊዜ ከአርቲክሉ ጋር ያጥኑ! "Haus" ብቻ ሳይሆን "**das** Haus" ብለው ያስታውሱ።`,
   },
   {
+    slug: 'present-tense-regular-verbs',
     title: 'የግሥ አርባ በአሁን ጊዜ',
     subtitle: 'Präsens — regelmäßige Verben',
     level: 'A1',
@@ -1108,6 +1113,7 @@ export const lessons: LessonSeed[] = [
 - **schlafen** (መተኛት)፦ ich schlafe, du **schläfst**, er **schläft**`,
   },
   {
+    slug: 'introducing-yourself',
     title: 'ራስን ማስተዋወቅ',
     subtitle: 'Sich vorstellen — የመጀመሪያ ውይይት',
     level: 'A1',
@@ -1133,6 +1139,7 @@ export const lessons: LessonSeed[] = [
 በጀርመን ባህል ኦፊሴላዊ በሆኑ ቦታዎች (ቢሮ፣ ሐኪም ቤት) ሰዎችን በ **"Sie"** (እርስዎ) መጥራት አክብሮት ነው። ጓደኞችና ወጣቶች እርስ በርስ **"du"** ይባባላሉ።`,
   },
   {
+    slug: 'dative-and-accusative',
     title: 'ዳቲቭ እና አኩዛቲቭ — መቼ የትኛውን?',
     subtitle: 'Dativ und Akkusativ verstehen',
     level: 'B1',
@@ -1169,6 +1176,7 @@ export const lessons: LessonSeed[] = [
 - Das Buch gehört **mir**. — መጽሐፉ የእኔ ነው።`,
   },
   {
+    slug: 'perfekt-past-tense',
     title: 'Perfekt — ያለፈ ጊዜን መናገር',
     subtitle: 'haben ወይስ sein?',
     level: 'A2',
@@ -1200,6 +1208,7 @@ export const lessons: LessonSeed[] = [
 በአማርኛ "ተምሬያለሁ" አንድ ቃል ነው፤ በጀርመንኛ ሁለት ክፍል ይሆናል፦ ረዳት ግሡ ሁለተኛ ቦታ፣ Partizip II መጨረሻ ላይ።`,
   },
   {
+    slug: 'plural-nouns',
     title: 'የብዙ ቁጥር አሠራር',
     subtitle: 'Der Plural — ብዙ ቁጥርን መፍጠር',
     level: 'A1',
@@ -1248,6 +1257,7 @@ export const lessons: LessonSeed[] = [
 አዲስ ቃል ሲማሩ ሁልጊዜ ብዙ ቁጥሩንም ያጥኑ — der Tisch, **die Tische** ብለው ያስታውሱ!`,
   },
   {
+    slug: 'personal-pronouns',
     title: 'ተውላጠ-ስሞች',
     subtitle: 'Personalpronomen — ich, du, er, sie, es',
     level: 'A1',
@@ -1292,6 +1302,7 @@ export const lessons: LessonSeed[] = [
 3. ___ bist Student. (ich / du / er) → **du**`,
   },
   {
+    slug: 'negation-nicht-kein',
     title: 'ማስተባበያ — nicht እና kein',
     subtitle: 'Verneinung — ማንኛውንም ዓረፍተ-ነገር ማስተባበል',
     level: 'A1',
@@ -1343,6 +1354,7 @@ export const lessons: LessonSeed[] = [
 3. Das ist ein Problem. → Das ist **kein** Problem.`,
   },
   {
+    slug: 'possessive-pronouns',
     title: 'ባለቤት ተውላጠ-ስሞች',
     subtitle: 'Possessivpronomen — mein, dein, sein, ihr',
     level: 'A1',
@@ -1383,6 +1395,7 @@ export const lessons: LessonSeed[] = [
 - euer Haus (ቤታችሁ) → eur**e** Schule (ትምህርት ቤታችሁ)`,
   },
   {
+    slug: 'modal-verbs',
     title: 'ሞዳል ግሦች',
     subtitle: 'Modalverben — können, müssen, dürfen, sollen, wollen',
     level: 'A2',
@@ -1430,6 +1443,7 @@ export const lessons: LessonSeed[] = [
 - **sollen** = ምክር ወይም የሌላ ሰው ፍላጎት፦ Du **sollst** mehr lernen. (ተጨማሪ ትማር ተብለሃል)`,
   },
   {
+    slug: 'separable-verbs',
     title: 'ተነጣይ ግሦች',
     subtitle: 'Trennbare Verben — aufstehen, einkaufen, ankommen',
     level: 'A2',
@@ -1474,6 +1488,7 @@ export const lessons: LessonSeed[] = [
 - einkaufen → ein**ge**kauft`,
   },
   {
+    slug: 'prepositions',
     title: 'መስተዋድዶች',
     subtitle: 'Präpositionen — in, auf, an, mit, zu',
     level: 'A2',
@@ -1520,6 +1535,7 @@ export const lessons: LessonSeed[] = [
 | ተለዋዋጭ | in, auf, an, neben, zwischen, vor, hinter, über, unter |`,
   },
   {
+    slug: 'subordinate-clauses',
     title: 'ተያያዥ ዓረፍተ-ነገሮች',
     subtitle: 'Nebensätze — weil, dass, wenn, ob, obwohl',
     level: 'B1',
@@ -1576,6 +1592,7 @@ export const lessons: LessonSeed[] = [
 - **Wenn** es regnet, **bleibe** ich zu Hause.`,
   },
   {
+    slug: 'praeteritum-simple-past',
     title: 'ፕሬተሪቱም — ቀላል ያለፈ ጊዜ',
     subtitle: 'Präteritum — war, hatte, konnte',
     level: 'B1',
@@ -1628,6 +1645,7 @@ export const lessons: LessonSeed[] = [
 ማስታወሻ፦ "Ich habe gekonnt" ከማለት "Ich **konnte**" ይቀላል! ስለዚህ ሞዳል ግሦችን ሁልጊዜ በ Präteritum ይጠቀሙ።`,
   },
   {
+    slug: 'reflexive-verbs',
     title: 'ተመላሽ ግሦች',
     subtitle: 'Reflexive Verben — sich waschen, sich freuen',
     level: 'B1',
@@ -1679,6 +1697,7 @@ export const lessons: LessonSeed[] = [
 - Nebensatz፦ ..., weil ich **mich** freue.`,
   },
   {
+    slug: 'adjective-declension',
     title: 'ቅጽል ማጎናጸፊያ',
     subtitle: 'Adjektivdeklination — gut, guter, gute, gutes',
     level: 'B1',
@@ -1726,6 +1745,7 @@ export const lessons: LessonSeed[] = [
 - Er hat **lange** Haare. (ረዥም ፀጉር አለው።)`,
   },
   {
+    slug: 'genitive-case',
     title: 'ጀኒቲቭ — የባለቤት ኬዝ',
     subtitle: 'Genitiv — des, der + wegen, trotz, während',
     level: 'B2',
@@ -1777,6 +1797,7 @@ export const lessons: LessonSeed[] = [
 - **Äthiopiens** Hauptstadt (የኢትዮጵያ ዋና ከተማ)`,
   },
   {
+    slug: 'comparative-superlative',
     title: 'ንጽጽር እና ከፍተኛ ደረጃ',
     subtitle: 'Komparativ und Superlativ — größer, am größten',
     level: 'B2',
@@ -1835,6 +1856,7 @@ export const lessons: LessonSeed[] = [
   (ብበልጥ ብማር ይበልጥ ጥሩ እናገራለሁ።)`,
   },
   {
+    slug: 'konjunktiv-ii',
     title: 'ኮንዩንክቲቭ II — ምኞት እና ትሁት ጥያቄ',
     subtitle: 'Konjunktiv II — würde, hätte, wäre',
     level: 'B2',
@@ -1888,6 +1910,7 @@ export const lessons: LessonSeed[] = [
 ለ FIDE ፈተና ትሁት ጥያቄ በጣም ይጠቅማል — ኮንዩንክቲቭ II ይጠቀሙ!`,
   },
   {
+    slug: 'passive-voice',
     title: 'ተገብሮ ድምጽ',
     subtitle: 'Passiv — werden + Partizip II',
     level: 'B2',
@@ -1940,6 +1963,7 @@ export const lessons: LessonSeed[] = [
 3. ደንቦች/ህጎች ላይ — Das Rauchen wird verboten.`,
   },
   {
+    slug: 'relative-clauses',
     title: 'ዘመድ ዓረፍተ-ነገሮች',
     subtitle: 'Relativsätze — der, die, das ለማገናኘት',
     level: 'B2',
