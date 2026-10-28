@@ -33,8 +33,8 @@ Hosted on a free tier, so the first load after a quiet period can take up to a m
 ## Features
 
 **Learning**
-- 1,000+ German words (levels A1-B2) across 41 topics with Amharic translations, pronunciation in Ge'ez script and bilingual example sentences - including integration-course topics like legal/admin and medical vocabulary
-- 22 grammar lessons written in Amharic, from A1 to B2 - sentence structure, der/die/das, verb conjugation, Perfekt and Präteritum, Dativ/Akkusativ, modal and separable verbs, Genitiv, Konjunktiv II, passive voice, relative clauses
+- 1,150+ German words (levels A1-B2, 220+ at B2) across 41 topics with Amharic translations, pronunciation in Ge'ez script and bilingual example sentences - including integration-course topics like job applications, official letters, rental, insurance and doctor visits
+- 26 grammar lessons written in Amharic, from A1 to B2 - sentence structure, der/die/das, verb conjugation, Perfekt and Präteritum, Futur I, the imperative, Dativ/Akkusativ, stellen/stehen and legen/liegen, modal and separable verbs, connectors like deshalb and trotzdem, Genitiv, Konjunktiv II, passive voice, relative clauses
 - Flashcards with a flip animation - mark each word as known or unknown
 - Daily review with spaced repetition (SM-2) - words you get wrong come back sooner, words you know come back later
 - Multiple-choice quizzes in both directions (German → Amharic and Amharic → German), generated fresh on every run
@@ -140,10 +140,10 @@ npm run verify   # test hygiene check, typecheck (incl. tests), all tests, build
 
 | Where | Tests | What |
 |---|---|---|
-| `server/test/unit/` | 24 | Pure logic: spaced repetition, streaks, quiz generation, validation, JWT config |
+| `server/test/unit/` | 34 | Pure logic: spaced repetition, streaks, quiz generation, validation, JWT config, seed sync diffing |
 | `server/test/api/` | 83 | Every endpoint over HTTP (`supertest` on `createApp()`), asserting status, body and DB rows, plus rate limits and security headers |
-| `server/test/db/` | 15 | Migrations from an older schema (rows and ids kept) and seed-data integrity |
-| `client/test/` | 100 | Vitest + Testing Library in jsdom: the API client, session handling, every page (loading, error and retry, 429 and 401 states), layout menu, theme toggle, error boundary and routing |
+| `server/test/db/` | 26 | Migrations from older schemas (rows and ids kept, lesson slugs backfilled), seed-data integrity, and syncing edited seed entries without losing progress |
+| `client/test/` | 101 | Vitest + Testing Library in jsdom: the API client, session handling, every page (loading, error and retry, 429 and 401 states), layout menu, theme toggle, error boundary and routing |
 
 Each server test file runs against its own throwaway SQLite file in the OS temp dir; the suite refuses to start if Turso credentials are set. CI runs the same checks with coverage floors.
 
