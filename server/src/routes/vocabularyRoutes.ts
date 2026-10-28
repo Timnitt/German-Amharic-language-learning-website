@@ -1,5 +1,5 @@
 import { Router } from 'express'
-import { all, type VocabRow } from '../db.js'
+import { all, VOCAB_FIELDS, type VocabRow } from '../db.js'
 import { LEVELS, MAX_SEARCH_LENGTH } from '../validation.js'
 
 export const vocabularyRouter = Router()
@@ -38,6 +38,6 @@ vocabularyRouter.get('/', async (req, res) => {
   }
 
   const where = conditions.length ? `WHERE ${conditions.join(' AND ')}` : ''
-  const rows = await all<VocabRow>(`SELECT * FROM vocabulary ${where} ORDER BY level, category, german`, params)
+  const rows = await all<VocabRow>(`SELECT ${VOCAB_FIELDS} FROM vocabulary ${where} ORDER BY level, category, german`, params)
   res.json({ items: rows, total: rows.length })
 })

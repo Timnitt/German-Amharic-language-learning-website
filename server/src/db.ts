@@ -217,6 +217,10 @@ export async function batch(statements: { sql: string; args?: Args }[]): Promise
   )
 }
 
+// Columns sent to clients. seed_hash and slug are internal to seed sync.
+export const VOCAB_FIELDS = 'id, german, amharic, pronunciation, level, category, example_de, example_am'
+export const LESSON_FIELDS = 'id, title, subtitle, level, category, content, created_at'
+
 export interface UserRow {
   id: number
   name: string

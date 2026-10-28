@@ -141,7 +141,7 @@ npm run verify   # test hygiene check, typecheck (incl. tests), all tests, build
 | Where | Tests | What |
 |---|---|---|
 | `server/test/unit/` | 34 | Pure logic: spaced repetition, streaks, quiz generation, validation, JWT config, seed sync diffing |
-| `server/test/api/` | 83 | Every endpoint over HTTP (`supertest` on `createApp()`), asserting status, body and DB rows, plus rate limits and security headers |
+| `server/test/api/` | 84 | Every endpoint over HTTP (`supertest` on `createApp()`), asserting status, body and DB rows, plus rate limits and security headers |
 | `server/test/db/` | 26 | Migrations from older schemas (rows and ids kept, lesson slugs backfilled), seed-data integrity, and syncing edited seed entries without losing progress |
 | `client/test/` | 101 | Vitest + Testing Library in jsdom: the API client, session handling, every page (loading, error and retry, 429 and 401 states), layout menu, theme toggle, error boundary and routing |
 

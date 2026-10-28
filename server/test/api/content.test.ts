@@ -200,3 +200,19 @@ describe('lessons', () => {
     expect((await request(app).get('/api/lessons/abc')).status).toBe(400)
   })
 })
+
+describe('internal seed-sync columns', () => {
+  it('are not sent to clients', async () => {
+    const lesson = (await get<{ id: number }>('SELECT id FROM lessons LIMIT 1'))!
+    const responses = [
+      await request(app).get('/api/vocabulary?level=A1'),
+      await request(app).get('/api/lessons'),
+      await request(app).get(`/api/lessons/${lesson.id}`),
+      await request(app).get('/api/quiz?level=A1&count=5'),
+    ]
+    for (const res of responses) {
+      expect(res.status).toBe(200)
+      expect(JSON.stringify(res.body)).not.toMatch(/seed_hash|"slug"/)
+    }
+  })
+})
