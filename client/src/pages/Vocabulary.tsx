@@ -49,6 +49,8 @@ const categoryLabels: Record<string, string> = {
   medical: 'ህክምና',
 }
 
+const PAGE_SIZE = 30
+
 export default function Vocabulary() {
   usePageTitle('የቃላት ዝርዝር')
   const [meta, setMeta] = useState<VocabMeta | null>(null)
@@ -56,6 +58,9 @@ export default function Vocabulary() {
   const [level, setLevel] = useState('')
   const [category, setCategory] = useState('')
   const [search, setSearch] = useState('')
+  const [page, setPage] = useState(1)
+  const [pages, setPages] = useState(1)
+  const [total, setTotal] = useState(0)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   // Bumped to force the search effect to re-run on retry.
@@ -70,20 +75,34 @@ export default function Vocabulary() {
     if (level) params.set('level', level)
     if (category) params.set('category', category)
     if (search) params.set('search', search)
+    params.set('limit', String(PAGE_SIZE))
+    params.set('page', String(page))
     const timer = setTimeout(() => {
       setLoading(true)
       setError('')
       api
-        .get<{ items: VocabEntry[] }>(`/api/vocabulary?${params}`)
-        .then((res) => setItems(res.items))
+        .get<{ items: VocabEntry[]; total: number; pages?: number }>(`/api/vocabulary?${params}`)
+        .then((res) => {
+          setItems(res.items)
+          setTotal(res.total)
+          setPages(res.pages ?? 1)
+        })
         .catch((err) => {
           setItems([])
+          setTotal(0)
+          setPages(1)
           setError(toAmharicError(err))
         })
         .finally(() => setLoading(false))
     }, 200)
     return () => clearTimeout(timer)
-  }, [level, category, search, reload])
+  }, [level, category, search, page, reload])
+
+  // Filters change the result set, so go back to the first page.
+  function changeFilter(set: (value: string) => void, value: string) {
+    set(value)
+    setPage(1)
+  }
 
   return (
     <div className="max-w-5xl mx-auto px-6 py-12">
@@ -98,14 +117,14 @@ export default function Vocabulary() {
         <input
           type="search"
           value={search}
-          onChange={(e) => setSearch(e.target.value)}
+          onChange={(e) => changeFilter(setSearch, e.target.value)}
           placeholder="ቃል ይፈልጉ… (ጀርመንኛ ወይም አማርኛ)"
           aria-label="ቃል ይፈልጉ"
           className="flex-1 border-2 border-gray-300 dark:border-gray-700 rounded-xl px-4 py-2.5 bg-white dark:bg-night focus:outline-none focus:border-blue-600"
         />
         <select
           value={level}
-          onChange={(e) => setLevel(e.target.value)}
+          onChange={(e) => changeFilter(setLevel, e.target.value)}
           aria-label="በደረጃ ያጣሩ"
           className="border-2 border-gray-300 dark:border-gray-700 rounded-xl px-4 py-2.5 bg-white dark:bg-night focus:outline-none focus:border-blue-600 cursor-pointer"
         >
@@ -118,7 +137,7 @@ export default function Vocabulary() {
         </select>
         <select
           value={category}
-          onChange={(e) => setCategory(e.target.value)}
+          onChange={(e) => changeFilter(setCategory, e.target.value)}
           aria-label="በምድብ ያጣሩ"
           className="border-2 border-gray-300 dark:border-gray-700 rounded-xl px-4 py-2.5 bg-white dark:bg-night focus:outline-none focus:border-blue-600 cursor-pointer"
         >
@@ -170,6 +189,30 @@ export default function Vocabulary() {
             </div>
           ))}
         </div>
+      )}
+
+      {!loading && !error && pages > 1 && (
+        <nav aria-label="ገጾች" className="mt-8 flex items-center justify-center gap-4">
+          <button
+            type="button"
+            onClick={() => setPage((p) => Math.max(1, p - 1))}
+            disabled={page <= 1}
+            className="rounded-xl border-2 border-gray-300 dark:border-gray-700 px-4 py-2 font-bold hover:bg-gray-100 dark:hover:bg-gray-800 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+          >
+            ← ቀዳሚ
+          </button>
+          <span aria-live="polite" className="text-gray-600 dark:text-gray-400">
+            ገጽ {page} / {pages} · {total} ቃላት
+          </span>
+          <button
+            type="button"
+            onClick={() => setPage((p) => Math.min(pages, p + 1))}
+            disabled={page >= pages}
+            className="rounded-xl border-2 border-gray-300 dark:border-gray-700 px-4 py-2 font-bold hover:bg-gray-100 dark:hover:bg-gray-800 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+          >
+            ቀጣይ →
+          </button>
+        </nav>
       )}
     </div>
   )

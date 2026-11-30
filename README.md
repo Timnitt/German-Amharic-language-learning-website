@@ -98,7 +98,7 @@ In development, Vite runs the frontend with hot reload and proxies `/api/*` to t
 | POST | `/api/auth/register` | - | Create account, returns JWT |
 | POST | `/api/auth/login` | - | Login, returns JWT |
 | GET | `/api/auth/me` | ✓ | Current user |
-| GET | `/api/vocabulary` | - | List words (`?level=&category=&search=`) |
+| GET | `/api/vocabulary` | - | List words (`?level=&category=&search=`, optional `&limit=&page=` for pagination) |
 | GET | `/api/vocabulary/meta` | - | Levels, categories, counts |
 | GET | `/api/quiz` | - | Generate a quiz (`?level=&count=`) |
 | POST | `/api/quiz/submit` | ✓ | Save a quiz result |
