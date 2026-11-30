@@ -132,6 +132,15 @@ npm run build
 npm start        # single server on :3001
 ```
 
+## Running with Docker
+
+```bash
+export JWT_SECRET="$(openssl rand -hex 32)"   # at least 32 characters
+docker compose up --build
+```
+
+Open http://localhost:3001. The SQLite database lives in the `app-data` volume, so progress survives restarts. Set `TURSO_DATABASE_URL` and `TURSO_AUTH_TOKEN` in `docker-compose.yml` to use Turso instead.
+
 ## Testing
 
 ```bash
@@ -171,7 +180,7 @@ So that a green run means something: no `.only`/`.skip`/`.todo` or snapshot test
 - [ ] Browser end-to-end tests against the real API
 - [ ] Audio pronunciation for every word
 - [ ] Tigrigna and English interface languages, so the platform serves more of the Horn of Africa community
-- [ ] Docker setup for one-command self-hosting
+- [x] Docker setup for one-command self-hosting
 - [ ] AI grammar coach - ask questions about any German sentence, answered in Amharic
 
 ## Author
