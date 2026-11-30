@@ -6,6 +6,7 @@ import Spinner from '../components/Spinner'
 import ErrorMessage from '../components/ErrorMessage'
 import { usePageTitle } from '../usePageTitle'
 import type { ReviewWord } from '../types'
+import SpeakButton from '../components/SpeakButton'
 
 export default function Review() {
   usePageTitle('የዕለት ክለሳ')
@@ -184,6 +185,9 @@ export default function Review() {
               </div>
             </div>
           </button>
+          <div className="flex justify-center mt-4">
+            <SpeakButton text={card.german} />
+          </div>
           <p className="sr-only" aria-live="polite">
             {flipped ? `${card.amharic}${card.pronunciation ? `, አነባበብ ${card.pronunciation}` : ''}` : ''}
           </p>

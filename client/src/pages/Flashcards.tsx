@@ -6,6 +6,7 @@ import Spinner from '../components/Spinner'
 import ErrorMessage from '../components/ErrorMessage'
 import { usePageTitle } from '../usePageTitle'
 import type { VocabEntry, Level } from '../types'
+import SpeakButton from '../components/SpeakButton'
 
 function shuffle<T>(arr: T[]): T[] {
   const copy = [...arr]
@@ -167,6 +168,9 @@ export default function Flashcards() {
               </div>
             </div>
           </button>
+          <div className="flex justify-center mt-4">
+            <SpeakButton text={card.german} />
+          </div>
           <p className="sr-only" aria-live="polite">
             {flipped ? `${card.amharic}${card.pronunciation ? `, አነባበብ ${card.pronunciation}` : ''}` : ''}
           </p>
