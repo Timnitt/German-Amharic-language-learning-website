@@ -1,0 +1,18 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3001:3001"
+    environment:
+      # Required: at least 32 characters. Set it in your shell or a .env file next to this file.
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET to a random string of at least 32 characters}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-demo1234}
+      # Uncomment to use Turso instead of the local SQLite volume.
+      # TURSO_DATABASE_URL: ${TURSO_DATABASE_URL}
+      # TURSO_AUTH_TOKEN: ${TURSO_AUTH_TOKEN}
+    volumes:
+      - app-data:/data
+    restart: unless-stopped
+
+volumes:
+  app-data:

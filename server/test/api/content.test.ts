@@ -75,6 +75,79 @@ describe('GET /api/vocabulary', () => {
   })
 })
 
+describe('GET /api/vocabulary pagination', () => {
+  async function total() {
+    return (await get<{ c: number }>('SELECT COUNT(*) AS c FROM vocabulary'))!.c
+  }
+
+  it('returns one page with the total, page count and page size', async () => {
+    const all = await total()
+    const res = await request(app).get('/api/vocabulary').query({ limit: 10, page: 2 })
+    expect(res.status).toBe(200)
+    expect(res.body.items).toHaveLength(10)
+    expect(res.body).toMatchObject({ total: all, page: 2, pageSize: 10, pages: Math.ceil(all / 10) })
+  })
+
+  it('pages do not overlap and together cover every word', async () => {
+    const all = await total()
+    const pageSize = 100
+    const pages = Math.ceil(all / pageSize)
+    const ids: number[] = []
+    for (let page = 1; page <= pages; page++) {
+      const res = await request(app).get('/api/vocabulary').query({ limit: pageSize, page })
+      ids.push(...res.body.items.map((w: { id: number }) => w.id))
+    }
+    expect(ids).toHaveLength(all)
+    expect(new Set(ids).size).toBe(all)
+  })
+
+  it('keeps the same ordering as the unpaged list', async () => {
+    const full = await request(app).get('/api/vocabulary')
+    const first = await request(app).get('/api/vocabulary').query({ limit: 5 })
+    expect(first.body.items.map((w: { id: number }) => w.id)).toEqual(
+      full.body.items.slice(0, 5).map((w: { id: number }) => w.id),
+    )
+  })
+
+  it('applies filters to the total', async () => {
+    const level = await request(app).get('/api/vocabulary').query({ level: 'B1' })
+    const res = await request(app).get('/api/vocabulary').query({ level: 'B1', limit: 7 })
+    expect(res.body.total).toBe(level.body.total)
+    expect(res.body.items).toHaveLength(Math.min(7, level.body.total))
+  })
+
+  it('clamps a page past the end to the last page', async () => {
+    const res = await request(app).get('/api/vocabulary').query({ limit: 100, page: 99999 })
+    expect(res.status).toBe(200)
+    expect(res.body.page).toBe(res.body.pages)
+    expect(res.body.items.length).toBeGreaterThan(0)
+  })
+
+  it('caps the page size at 100', async () => {
+    const res = await request(app).get('/api/vocabulary').query({ limit: 100000 })
+    expect(res.body.pageSize).toBe(100)
+    expect(res.body.items).toHaveLength(100)
+  })
+
+  it('returns an empty page with page 1 when nothing matches', async () => {
+    const res = await request(app).get('/api/vocabulary').query({ search: 'zzqqxx-no-match', limit: 10 })
+    expect(res.body).toEqual({ items: [], total: 0, page: 1, pageSize: 10, pages: 1 })
+  })
+
+  it.each(['0', '-3', 'abc', '2.5'])('treats limit=%s as "no pagination"', async (limit) => {
+    const all = await total()
+    const res = await request(app).get('/api/vocabulary').query({ limit })
+    expect(res.status).toBe(200)
+    expect(res.body.items).toHaveLength(all)
+    expect(res.body.pageSize).toBeUndefined()
+  })
+
+  it('treats an invalid page as page 1', async () => {
+    const res = await request(app).get('/api/vocabulary').query({ limit: 5, page: 'x' })
+    expect(res.body.page).toBe(1)
+  })
+})
+
 describe('GET /api/vocabulary/meta', () => {
   it('reports levels, categories and per-level counts that match the DB', async () => {
     const res = await request(app).get('/api/vocabulary/meta')
@@ -198,5 +271,21 @@ describe('lessons', () => {
   it('returns 404 for an unknown lesson and 400 for a non-numeric id', async () => {
     expect((await request(app).get('/api/lessons/999999')).status).toBe(404)
     expect((await request(app).get('/api/lessons/abc')).status).toBe(400)
+  })
+})
+
+describe('internal seed-sync columns', () => {
+  it('are not sent to clients', async () => {
+    const lesson = (await get<{ id: number }>('SELECT id FROM lessons LIMIT 1'))!
+    const responses = [
+      await request(app).get('/api/vocabulary?level=A1'),
+      await request(app).get('/api/lessons'),
+      await request(app).get(`/api/lessons/${lesson.id}`),
+      await request(app).get('/api/quiz?level=A1&count=5'),
+    ]
+    for (const res of responses) {
+      expect(res.status).toBe(200)
+      expect(JSON.stringify(res.body)).not.toMatch(/seed_hash|"slug"/)
+    }
   })
 })

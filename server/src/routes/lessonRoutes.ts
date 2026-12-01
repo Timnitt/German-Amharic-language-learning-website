@@ -1,5 +1,5 @@
 import { Router } from 'express'
-import { all, get, type LessonRow } from '../db.js'
+import { all, get, LESSON_FIELDS, type LessonRow } from '../db.js'
 
 export const lessonRouter = Router()
 
@@ -16,7 +16,7 @@ lessonRouter.get('/:id', async (req, res) => {
     res.status(400).json({ error: 'Invalid lesson id' })
     return
   }
-  const lesson = await get<LessonRow>('SELECT * FROM lessons WHERE id = ?', [id])
+  const lesson = await get<LessonRow>(`SELECT ${LESSON_FIELDS} FROM lessons WHERE id = ?`, [id])
   if (!lesson) {
     res.status(404).json({ error: 'Lesson not found' })
     return

@@ -136,4 +136,26 @@ describe('Quiz', () => {
     expect(screen.getByText(/የአገልግሎት ችግር/)).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'ፈተናውን ጀምር' })).toBeInTheDocument()
   })
+
+  async function finishWith(answers: string[]) {
+    mockFetch({ 'GET /api/quiz?level=A2&count=10': { body: { level: 'A2', questions } } })
+    renderPage(<Quiz />, { url: '/quiz', path: '/quiz' })
+    await startQuiz()
+    for (const answer of answers) {
+      fireEvent.click(screen.getByRole('button', { name: answer }))
+      await flush()
+    }
+  }
+
+  it('congratulates a perfect score', async () => {
+    await finishWith(['ቤት', 'Wasser'])
+    expect(screen.getByText('2/2')).toBeInTheDocument()
+    expect(screen.getByText('እጅግ በጣም ጥሩ! (Sehr gut!)')).toBeInTheDocument()
+  })
+
+  it('encourages a score below half', async () => {
+    await finishWith(['ሥራ', 'Brot'])
+    expect(screen.getByText('0/2')).toBeInTheDocument()
+    expect(screen.getByText('ተስፋ አይቁረጡ — ፍላሽ ካርዶችን ይለማመዱ!')).toBeInTheDocument()
+  })
 })

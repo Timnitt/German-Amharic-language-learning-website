@@ -1,6 +1,6 @@
 import { Router } from 'express'
 import { z } from 'zod'
-import { all, run, type VocabRow } from '../db.js'
+import { all, run, VOCAB_FIELDS, type VocabRow } from '../db.js'
 import { requireAuth, type AuthedRequest } from '../auth.js'
 import { buildQuizQuestions } from '../learning.js'
 import { levelSchema } from '../validation.js'
@@ -16,7 +16,7 @@ quizRouter.get('/', async (req, res) => {
   const level = parsedLevel.data
   const count = Math.min(Math.max(Number(req.query.count) || 10, 3), 20)
 
-  const pool = await all<VocabRow>('SELECT * FROM vocabulary WHERE level = ?', [level])
+  const pool = await all<VocabRow>(`SELECT ${VOCAB_FIELDS} FROM vocabulary WHERE level = ?`, [level])
   if (pool.length < 4) {
     res.status(400).json({ error: `Not enough vocabulary for level ${level}` })
     return

@@ -19,7 +19,7 @@ export default defineConfig({
       exclude: ['src/seedData.ts', 'src/index.ts'],
       reporter: ['text-summary', 'html'],
       // Coverage floors: raise them, never lower them.
-      thresholds: { lines: 95, statements: 95, branches: 90, functions: 90 },
+      thresholds: { lines: 96, statements: 96, branches: 93, functions: 95 },
     },
     testTimeout: 20000,
     hookTimeout: 30000,

@@ -15,7 +15,7 @@ const items = [
 function routes(extra: Record<string, MockResponse | (() => MockResponse)> = {}) {
   return mockFetch({
     'GET /api/vocabulary/meta': { body: meta },
-    'GET /api/vocabulary?': { body: { items, total: 2 } },
+    'GET /api/vocabulary?limit=30&page=1': { body: { items, total: 2 } },
     ...extra,
   })
 }
@@ -69,9 +69,9 @@ describe('Vocabulary', () => {
 
   it('sends level, category and search as query params', async () => {
     const fetchMock = routes({
-      'GET /api/vocabulary?level=B1': { body: { items: [items[1]], total: 1 } },
-      'GET /api/vocabulary?level=B1&category=family': { body: { items: [], total: 0 } },
-      'GET /api/vocabulary?level=B1&category=family&search=Mut': { body: { items: [items[0]], total: 1 } },
+      'GET /api/vocabulary?level=B1&limit=30&page=1': { body: { items: [items[1]], total: 1 } },
+      'GET /api/vocabulary?level=B1&category=family&limit=30&page=1': { body: { items: [], total: 0 } },
+      'GET /api/vocabulary?level=B1&category=family&search=Mut&limit=30&page=1': { body: { items: [items[0]], total: 1 } },
     })
     renderVocabulary()
     await settle()
@@ -90,15 +90,15 @@ describe('Vocabulary', () => {
     expect(screen.getByText('Mutter')).toBeInTheDocument()
 
     expect(fetchMock.calls.map((c) => c.key).filter((k) => k !== 'GET /api/vocabulary/meta')).toEqual([
-      'GET /api/vocabulary?',
-      'GET /api/vocabulary?level=B1',
-      'GET /api/vocabulary?level=B1&category=family',
-      'GET /api/vocabulary?level=B1&category=family&search=Mut',
+      'GET /api/vocabulary?limit=30&page=1',
+      'GET /api/vocabulary?level=B1&limit=30&page=1',
+      'GET /api/vocabulary?level=B1&category=family&limit=30&page=1',
+      'GET /api/vocabulary?level=B1&category=family&search=Mut&limit=30&page=1',
     ])
   })
 
   it('waits for typing to pause before searching', async () => {
-    const fetchMock = routes({ 'GET /api/vocabulary?search=Hau': { body: { items: [], total: 0 } } })
+    const fetchMock = routes({ 'GET /api/vocabulary?search=Hau&limit=30&page=1': { body: { items: [], total: 0 } } })
     renderVocabulary()
     await settle()
 
@@ -109,14 +109,14 @@ describe('Vocabulary', () => {
     await settle()
 
     expect(fetchMock.calls.map((c) => c.key).filter((k) => k.includes('search'))).toEqual([
-      'GET /api/vocabulary?search=Hau',
+      'GET /api/vocabulary?search=Hau&limit=30&page=1',
     ])
   })
 
   it('shows an Amharic error with retry, and retry reloads the list', async () => {
     let attempts = 0
     routes({
-      'GET /api/vocabulary?': () => {
+      'GET /api/vocabulary?limit=30&page=1': () => {
         attempts++
         return attempts === 1 ? { status: 500, body: {} } : { body: { items, total: 2 } }
       },
@@ -132,9 +132,62 @@ describe('Vocabulary', () => {
   })
 
   it('shows the rate-limit message on 429', async () => {
-    routes({ 'GET /api/vocabulary?': { status: 429, body: { error: 'Too many requests. Please slow down.' } } })
+    routes({ 'GET /api/vocabulary?limit=30&page=1': { status: 429, body: { error: 'Too many requests. Please slow down.' } } })
     renderVocabulary()
     await settle()
     expect(screen.getByRole('alert')).toHaveTextContent('በጣም ብዙ ሙከራዎች')
+  })
+
+  describe('pagination', () => {
+    const pagedRoutes = () =>
+      routes({
+        'GET /api/vocabulary?limit=30&page=1': { body: { items: [items[0]], total: 61, page: 1, pageSize: 30, pages: 3 } },
+        'GET /api/vocabulary?limit=30&page=2': { body: { items: [items[1]], total: 61, page: 2, pageSize: 30, pages: 3 } },
+        'GET /api/vocabulary?level=B1&limit=30&page=1': { body: { items: [items[1]], total: 1, page: 1, pageSize: 30, pages: 1 } },
+      })
+
+    it('shows the page position and disables Previous on the first page', async () => {
+      pagedRoutes()
+      renderVocabulary()
+      await settle()
+
+      expect(screen.getByText('ገጽ 1 / 3 · 61 ቃላት')).toBeInTheDocument()
+      expect(screen.getByRole('button', { name: /ቀዳሚ/ })).toBeDisabled()
+      expect(screen.getByRole('button', { name: /ቀጣይ/ })).toBeEnabled()
+    })
+
+    it('loads the next page and the previous page again', async () => {
+      const fetchMock = pagedRoutes()
+      renderVocabulary()
+      await settle()
+
+      fireEvent.click(screen.getByRole('button', { name: /ቀጣይ/ }))
+      await settle()
+      expect(screen.getByText('ገጽ 2 / 3 · 61 ቃላት')).toBeInTheDocument()
+      expect(screen.getByText('Ding')).toBeInTheDocument()
+      expect(screen.queryByText('Mutter')).not.toBeInTheDocument()
+
+      fireEvent.click(screen.getByRole('button', { name: /ቀዳሚ/ }))
+      await settle()
+      expect(screen.getByText('Mutter')).toBeInTheDocument()
+      expect(fetchMock.calls.map((c) => c.key).filter((k) => k.includes('limit'))).toEqual([
+        'GET /api/vocabulary?limit=30&page=1',
+        'GET /api/vocabulary?limit=30&page=2',
+        'GET /api/vocabulary?limit=30&page=1',
+      ])
+    })
+
+    it('goes back to page 1 when a filter changes and hides the pager for a single page', async () => {
+      pagedRoutes()
+      renderVocabulary()
+      await settle()
+      fireEvent.click(screen.getByRole('button', { name: /ቀጣይ/ }))
+      await settle()
+
+      fireEvent.change(screen.getByRole('combobox', { name: 'በደረጃ ያጣሩ' }), { target: { value: 'B1' } })
+      await settle()
+      expect(screen.getByText('Ding')).toBeInTheDocument()
+      expect(screen.queryByRole('navigation', { name: 'ገጾች' })).not.toBeInTheDocument()
+    })
   })
 })

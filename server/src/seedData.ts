@@ -1011,8 +1011,164 @@ export const vocabulary: VocabSeed[] = [
   { german: 'das Waschbecken', amharic: 'እጅ መታጠቢያ', pronunciation: 'ዳስ ቫሽቤከን', level: 'A2', category: 'house', example_de: 'Das Waschbecken ist verstopft.', example_am: 'እጅ መታጠቢያው ተዘግቷል።' },
   { german: 'die Matratze', amharic: 'ፍራሽ', pronunciation: 'ዲ ማትራጸ', level: 'A2', category: 'house', example_de: 'Die Matratze ist neu.', example_am: 'ፍራሹ አዲስ ነው።' },
   { german: 'die Klimaanlage', amharic: 'ኤርኮን/ማቀዝቀዣ', pronunciation: 'ዲ ክሊማአንላገ', level: 'B1', category: 'house', example_de: 'Die Klimaanlage kühlt den Raum.', example_am: 'ኤርኮኑ ክፍሉን ያቀዘቅዛል።' },
+  // B2: work, offices and letters, rental, insurance, doctor visits, society, environment, connectors and idioms
+  { german: 'das Anschreiben', amharic: 'የማመልከቻ ደብዳቤ', pronunciation: 'ዳስ አንሽራይበን', level: 'B2', category: 'work', example_de: 'Das Anschreiben sollte kurz sein.', example_am: 'የማመልከቻ ደብዳቤው አጭር መሆን አለበት።' },
+  { german: 'die Berufserfahrung', amharic: 'የሥራ ልምድ', pronunciation: 'ዲ ቤሩፍስኤርፋሩንግ', level: 'B2', category: 'work', example_de: 'Ich habe fünf Jahre Berufserfahrung.', example_am: 'የአምስት ዓመት የሥራ ልምድ አለኝ።' },
+  { german: 'der Arbeitsvertrag', amharic: 'የሥራ ውል', pronunciation: 'ዴር አርባይትስፌርትራግ', level: 'B2', category: 'work', example_de: 'Lesen Sie den Arbeitsvertrag genau.', example_am: 'የሥራ ውሉን በጥንቃቄ ያንብቡ።' },
+  { german: 'die Probezeit', amharic: 'የሙከራ ጊዜ', pronunciation: 'ዲ ፕሮበጻይት', level: 'B2', category: 'work', example_de: 'Die Probezeit dauert sechs Monate.', example_am: 'የሙከራ ጊዜው ስድስት ወር ይቆያል።' },
+  { german: 'die Arbeitslosigkeit', amharic: 'ሥራ አጥነት', pronunciation: 'ዲ አርባይትስሎዚሽካይት', level: 'B2', category: 'work', example_de: 'Die Arbeitslosigkeit ist gesunken.', example_am: 'ሥራ አጥነት ቀንሷል።' },
+  { german: 'das Arbeitslosengeld', amharic: 'የሥራ አጥ ድጎማ', pronunciation: 'ዳስ አርባይትስሎዘንገልድ', level: 'B2', category: 'work', example_de: 'Er bekommt Arbeitslosengeld.', example_am: 'የሥራ አጥ ድጎማ ያገኛል።' },
+  { german: 'die Gewerkschaft', amharic: 'የሠራተኞች ማኅበር', pronunciation: 'ዲ ገቬርክሻፍት', level: 'B2', category: 'work', example_de: 'Die Gewerkschaft fordert mehr Lohn.', example_am: 'የሠራተኞች ማኅበሩ ተጨማሪ ደመወዝ ይጠይቃል።' },
+  { german: 'die Qualifikation', amharic: 'ብቃት', pronunciation: 'ዲ ክቫሊፊካጺዮን', level: 'B2', category: 'work', example_de: 'Welche Qualifikationen haben Sie?', example_am: 'ምን ዓይነት ብቃቶች አሉዎት?' },
+  { german: 'die Anerkennung', amharic: 'እውቅና', pronunciation: 'ዲ አንኤርኬኑንግ', level: 'B2', category: 'work', example_de: 'Die Anerkennung meines Diploms dauert lange.', example_am: 'የዲፕሎማዬ እውቅና ብዙ ጊዜ ይወስዳል።' },
+  { german: 'das Praktikum', amharic: 'የተግባር ልምምድ', pronunciation: 'ዳስ ፕራክቲኩም', level: 'B2', category: 'work', example_de: 'Ich mache ein Praktikum in einer Klinik.', example_am: 'በአንድ ክሊኒክ ውስጥ የተግባር ልምምድ እየሠራሁ ነው።' },
+  { german: 'die Schicht', amharic: 'ፈረቃ', pronunciation: 'ዲ ሽሽት', level: 'B2', category: 'work', example_de: 'Ich arbeite heute in der Nachtschicht.', example_am: 'ዛሬ በሌሊት ፈረቃ እሠራለሁ።' },
+  { german: 'die Besprechung', amharic: 'ስብሰባ', pronunciation: 'ዲ ቤሽፕሬሹንግ', level: 'B2', category: 'work', example_de: 'Die Besprechung dauert eine Stunde.', example_am: 'ስብሰባው አንድ ሰዓት ይቆያል።' },
+  { german: 'der Lohn', amharic: 'ደመወዝ', pronunciation: 'ዴር ሎን', level: 'B2', category: 'work', example_de: 'Der Lohn wird am Monatsende gezahlt.', example_am: 'ደመወዙ በወሩ መጨረሻ ይከፈላል።' },
+  { german: 'die Leistung', amharic: 'አፈጻጸም / ውጤት', pronunciation: 'ዲ ላይስቱንግ', level: 'B2', category: 'work', example_de: 'Ihre Leistung ist sehr gut.', example_am: 'አፈጻጸምዎ በጣም ጥሩ ነው።' },
+  { german: 'die Inflation', amharic: 'የዋጋ ግሽበት', pronunciation: 'ዲ ኢንፍላጺዮን', level: 'B2', category: 'work', example_de: 'Die Inflation ist dieses Jahr hoch.', example_am: 'የዋጋ ግሽበቱ በዚህ ዓመት ከፍተኛ ነው።' },
+  { german: 'der Umsatz', amharic: 'ሽያጭ (ገቢ)', pronunciation: 'ዴር ኡምዛጽ', level: 'B2', category: 'work', example_de: 'Der Umsatz ist gestiegen.', example_am: 'ሽያጩ ጨምሯል።' },
+  { german: 'der Verbraucher', amharic: 'ሸማች', pronunciation: 'ዴር ፌርብራውኸር', level: 'B2', category: 'work', example_de: 'Verbraucher wollen niedrige Preise.', example_am: 'ሸማቾች ዝቅተኛ ዋጋ ይፈልጋሉ።' },
+  { german: 'die Schulden', amharic: 'ዕዳ', pronunciation: 'ዲ ሹልደን', level: 'B2', category: 'work', example_de: 'Er hat hohe Schulden.', example_am: 'ከፍተኛ ዕዳ አለበት።' },
+  { german: 'der Kredit', amharic: 'ብድር', pronunciation: 'ዴር ክሬዲት', level: 'B2', category: 'work', example_de: 'Wir brauchen einen Kredit für das Haus.', example_am: 'ለቤቱ ብድር ያስፈልገናል።' },
+  { german: 'die Ausgaben', amharic: 'ወጪዎች', pronunciation: 'ዲ አውስጋበን', level: 'B2', category: 'work', example_de: 'Ich muss meine Ausgaben reduzieren.', example_am: 'ወጪዎቼን መቀነስ አለብኝ።' },
+  { german: 'der Mietvertrag', amharic: 'የኪራይ ውል', pronunciation: 'ዴር ሚትፌርትራግ', level: 'B2', category: 'legal_admin', example_de: 'Wir haben den Mietvertrag unterschrieben.', example_am: 'የኪራይ ውሉን ፈርመናል።' },
+  { german: 'die Kaution', amharic: 'የዋስትና ገንዘብ', pronunciation: 'ዲ ካውጺዮን', level: 'B2', category: 'legal_admin', example_de: 'Die Kaution beträgt drei Monatsmieten.', example_am: 'የዋስትና ገንዘቡ የሦስት ወር ኪራይ ነው።' },
+  { german: 'die Nebenkosten', amharic: 'ተጨማሪ ወጪዎች (ውሃ፣ ማሞቂያ…)', pronunciation: 'ዲ ኔበንኮስተን', level: 'B2', category: 'legal_admin', example_de: 'Die Nebenkosten sind in der Miete enthalten.', example_am: 'ተጨማሪ ወጪዎቹ በኪራዩ ውስጥ ተካትተዋል።' },
+  { german: 'der Mieter', amharic: 'ተከራይ', pronunciation: 'ዴር ሚተር', level: 'B2', category: 'legal_admin', example_de: 'Der Mieter zahlt jeden Monat pünktlich.', example_am: 'ተከራዩ በየወሩ በሰዓቱ ይከፍላል።' },
+  { german: 'die Hausordnung', amharic: 'የቤት ደንብ', pronunciation: 'ዲ ሃውስኦርድኑንግ', level: 'B2', category: 'legal_admin', example_de: 'Bitte beachten Sie die Hausordnung.', example_am: 'እባክዎ የቤቱን ደንብ ያክብሩ።' },
+  { german: 'die Kündigungsfrist', amharic: 'ውል ለማቋረጥ የማስጠንቀቂያ ጊዜ', pronunciation: 'ዲ ኪንዲጉንግስፍሪስት', level: 'B2', category: 'legal_admin', example_de: 'Die Kündigungsfrist beträgt drei Monate.', example_am: 'ውል ለማቋረጥ የማስጠንቀቂያ ጊዜው ሦስት ወር ነው።' },
+  { german: 'die Ruhezeit', amharic: 'የጸጥታ ሰዓት', pronunciation: 'ዲ ሩኤጻይት', level: 'B2', category: 'legal_admin', example_de: 'Ab 22 Uhr ist Ruhezeit.', example_am: 'ከምሽቱ 4 ሰዓት (22:00) ጀምሮ የጸጥታ ሰዓት ነው።' },
+  { german: 'die Krankenversicherung', amharic: 'የጤና መድን', pronunciation: 'ዲ ክራንከንፌርዚሸሩንግ', level: 'B2', category: 'legal_admin', example_de: 'In Deutschland ist die Krankenversicherung Pflicht.', example_am: 'በጀርመን የጤና መድን ግዴታ ነው።' },
+  { german: 'die Haftpflichtversicherung', amharic: 'የኃላፊነት መድን', pronunciation: 'ዲ ሃፍትፕፍሊሽትፌርዚሸሩንግ', level: 'B2', category: 'legal_admin', example_de: 'Eine Haftpflichtversicherung ist sehr nützlich.', example_am: 'የኃላፊነት መድን በጣም ጠቃሚ ነው።' },
+  { german: 'der Beitrag', amharic: 'መዋጮ / ክፍያ', pronunciation: 'ዴር ባይትራግ', level: 'B2', category: 'legal_admin', example_de: 'Der monatliche Beitrag ist 50 Euro.', example_am: 'ወርሃዊ መዋጮው 50 ዩሮ ነው።' },
+  { german: 'der Bescheid', amharic: 'የውሳኔ ደብዳቤ (ከቢሮ)', pronunciation: 'ዴር ቤሻይድ', level: 'B2', category: 'legal_admin', example_de: 'Ich habe einen Bescheid vom Amt bekommen.', example_am: 'ከቢሮው የውሳኔ ደብዳቤ ደርሶኛል።' },
+  { german: 'die Unterlagen', amharic: 'ሰነዶች', pronunciation: 'ዲ ኡንተርላገን', level: 'B2', category: 'legal_admin', example_de: 'Bringen Sie bitte alle Unterlagen mit.', example_am: 'እባክዎ ሁሉንም ሰነዶች ይዘው ይምጡ።' },
+  { german: 'die Unterschrift', amharic: 'ፊርማ', pronunciation: 'ዲ ኡንተርሽሪፍት', level: 'B2', category: 'legal_admin', example_de: 'Hier fehlt noch Ihre Unterschrift.', example_am: 'እዚህ ላይ ፊርማዎ ገና ይጎድላል።' },
+  { german: 'das Bürgeramt', amharic: 'የነዋሪዎች አገልግሎት ቢሮ', pronunciation: 'ዳስ ቢርገርአምት', level: 'B2', category: 'legal_admin', example_de: 'Ich habe einen Termin beim Bürgeramt.', example_am: 'በነዋሪዎች አገልግሎት ቢሮ ቀጠሮ አለኝ።' },
+  { german: 'die Ausländerbehörde', amharic: 'የውጭ ዜጎች ጉዳይ ቢሮ', pronunciation: 'ዲ አውስሌንደርቤሆርደ', level: 'B2', category: 'legal_admin', example_de: 'Die Ausländerbehörde hat mir einen Brief geschickt.', example_am: 'የውጭ ዜጎች ጉዳይ ቢሮ ደብዳቤ ልኮልኛል።' },
+  { german: 'das Jobcenter', amharic: 'የሥራ ማዕከል', pronunciation: 'ዳስ ጆብሴንተር', level: 'B2', category: 'legal_admin', example_de: 'Ich habe morgen einen Termin im Jobcenter.', example_am: 'ነገ በሥራ ማዕከሉ ቀጠሮ አለኝ።' },
+  { german: 'der Nachweis', amharic: 'ማስረጃ', pronunciation: 'ዴር ናኽቫይስ', level: 'B2', category: 'legal_admin', example_de: 'Sie brauchen einen Nachweis über Ihr Einkommen.', example_am: 'የገቢዎ ማስረጃ ያስፈልግዎታል።' },
+  { german: 'das Einkommen', amharic: 'ገቢ', pronunciation: 'ዳስ አይንኮመን', level: 'B2', category: 'legal_admin', example_de: 'Mein Einkommen reicht nicht.', example_am: 'ገቢዬ በቂ አይደለም።' },
+  { german: 'die Steuererklärung', amharic: 'የግብር መግለጫ', pronunciation: 'ዲ ሽቶይኤርኤርክሌሩንግ', level: 'B2', category: 'legal_admin', example_de: 'Ich mache jedes Jahr eine Steuererklärung.', example_am: 'በየዓመቱ የግብር መግለጫ አቀርባለሁ።' },
+  { german: 'die Rente', amharic: 'የጡረታ አበል', pronunciation: 'ዲ ሬንተ', level: 'B2', category: 'legal_admin', example_de: 'Meine Großmutter bekommt eine Rente.', example_am: 'አያቴ የጡረታ አበል ታገኛለች።' },
+  { german: 'das Kindergeld', amharic: 'የልጅ ድጎማ', pronunciation: 'ዳስ ኪንደርገልድ', level: 'B2', category: 'legal_admin', example_de: 'Eltern bekommen Kindergeld.', example_am: 'ወላጆች የልጅ ድጎማ ያገኛሉ።' },
+  { german: 'das Recht', amharic: 'መብት', pronunciation: 'ዳስ ሬሽት', level: 'B2', category: 'legal_admin', example_de: 'Jeder hat das Recht auf Bildung.', example_am: 'ሁሉም ሰው የመማር መብት አለው።' },
+  { german: 'die Bestätigung', amharic: 'ማረጋገጫ', pronunciation: 'ዲ ቤሽቴቲጉንግ', level: 'B2', category: 'legal_admin', example_de: 'Sie bekommen eine Bestätigung per E-Mail.', example_am: 'ማረጋገጫ በኢሜይል ይደርስዎታል።' },
+  { german: 'die Mahnung', amharic: 'የክፍያ ማስጠንቀቂያ ደብዳቤ', pronunciation: 'ዲ ማኑንግ', level: 'B2', category: 'legal_admin', example_de: 'Ich habe eine Mahnung bekommen.', example_am: 'የክፍያ ማስጠንቀቂያ ደብዳቤ ደርሶኛል።' },
+  { german: 'gültig', amharic: 'የሚሠራ (ጊዜው ያላለፈ)', pronunciation: 'ጊልቲሽ', level: 'B2', category: 'legal_admin', example_de: 'Ihr Pass ist nicht mehr gültig.', example_am: 'ፓስፖርትዎ ከአሁን በኋላ አያገለግልም።' },
+  { german: 'zuständig', amharic: 'የሚመለከተው / ኃላፊ', pronunciation: 'ጹሽቴንዲሽ', level: 'B2', category: 'legal_admin', example_de: 'Wer ist hier zuständig?', example_am: 'እዚህ የሚመለከተው ማን ነው?' },
+  { german: 'die Krankmeldung', amharic: 'የሕመም ፈቃድ ወረቀት', pronunciation: 'ዲ ክራንክሜልዱንግ', level: 'B2', category: 'medical', example_de: 'Ich muss eine Krankmeldung abgeben.', example_am: 'የሕመም ፈቃድ ወረቀት ማስገባት አለብኝ።' },
+  { german: 'die Vorsorgeuntersuchung', amharic: 'የመከላከያ ምርመራ', pronunciation: 'ዲ ፎርዞርገኡንተርዙኹንግ', level: 'B2', category: 'medical', example_de: 'Die Vorsorgeuntersuchung ist kostenlos.', example_am: 'የመከላከያ ምርመራው ነፃ ነው።' },
+  { german: 'die Nebenwirkung', amharic: 'የጎንዮሽ ጉዳት', pronunciation: 'ዲ ኔበንቪርኩንግ', level: 'B2', category: 'medical', example_de: 'Das Medikament hat keine Nebenwirkungen.', example_am: 'መድኃኒቱ የጎንዮሽ ጉዳት የለውም።' },
+  { german: 'chronisch', amharic: 'ሥር የሰደደ', pronunciation: 'ክሮኒሽ', level: 'B2', category: 'medical', example_de: 'Er hat eine chronische Krankheit.', example_am: 'ሥር የሰደደ በሽታ አለበት።' },
+  { german: 'die Beschwerden', amharic: 'የጤና ቅሬታ / ሕመም', pronunciation: 'ዲ ቤሽቬርደን', level: 'B2', category: 'medical', example_de: 'Welche Beschwerden haben Sie?', example_am: 'ምን ዓይነት ሕመም ይሰማዎታል?' },
+  { german: 'der Facharzt', amharic: 'ስፔሻሊስት ሐኪም', pronunciation: 'ዴር ፋኽአርጽት', level: 'B2', category: 'medical', example_de: 'Der Hausarzt schickt mich zum Facharzt.', example_am: 'የቤተሰብ ሐኪሙ ወደ ስፔሻሊስት ሐኪም ይልከኛል።' },
+  { german: 'die Schwangerschaft', amharic: 'እርግዝና', pronunciation: 'ዲ ሽቫንገርሻፍት', level: 'B2', category: 'medical', example_de: 'Während der Schwangerschaft gehe ich regelmäßig zum Arzt.', example_am: 'በእርግዝና ወቅት በየጊዜው ወደ ሐኪም እሄዳለሁ።' },
+  { german: 'die Blutuntersuchung', amharic: 'የደም ምርመራ', pronunciation: 'ዲ ብሉትኡንተርዙኹንግ', level: 'B2', category: 'medical', example_de: 'Die Blutuntersuchung war normal.', example_am: 'የደም ምርመራው መደበኛ ነበር።' },
+  { german: 'die Krankenkasse', amharic: 'የጤና መድን ድርጅት', pronunciation: 'ዲ ክራንከንካሰ', level: 'B2', category: 'medical', example_de: 'Die Krankenkasse bezahlt die Behandlung.', example_am: 'የጤና መድን ድርጅቱ ለሕክምናው ይከፍላል።' },
+  { german: 'die Versichertenkarte', amharic: 'የመድን ካርድ', pronunciation: 'ዲ ፌርዚሸርተንካርተ', level: 'B2', category: 'medical', example_de: 'Bitte zeigen Sie Ihre Versichertenkarte.', example_am: 'እባክዎ የመድን ካርድዎን ያሳዩ።' },
+  { german: 'psychisch', amharic: 'የአእምሮ (ጤና)', pronunciation: 'ፕሲሺሽ', level: 'B2', category: 'medical', example_de: 'Psychische Gesundheit ist genauso wichtig.', example_am: 'የአእምሮ ጤና እኩል አስፈላጊ ነው።' },
+  { german: 'die Genesung', amharic: 'ማገገም', pronunciation: 'ዲ ገኔዙንግ', level: 'B2', category: 'medical', example_de: 'Ich wünsche dir eine schnelle Genesung.', example_am: 'ፈጣን ማገገም እመኝልሃለሁ።' },
+  { german: 'der Klimawandel', amharic: 'የአየር ንብረት ለውጥ', pronunciation: 'ዴር ክሊማቫንደል', level: 'B2', category: 'nature', example_de: 'Der Klimawandel betrifft alle.', example_am: 'የአየር ንብረት ለውጥ ሁሉንም ይመለከታል።' },
+  { german: 'der Umweltschutz', amharic: 'የአካባቢ ጥበቃ', pronunciation: 'ዴር ኡምቬልትሹጽ', level: 'B2', category: 'nature', example_de: 'Umweltschutz beginnt zu Hause.', example_am: 'የአካባቢ ጥበቃ ከቤት ይጀምራል።' },
+  { german: 'die Mülltrennung', amharic: 'ቆሻሻን መለየት', pronunciation: 'ዲ ሚልትሬኑንግ', level: 'B2', category: 'nature', example_de: 'In Deutschland ist Mülltrennung wichtig.', example_am: 'በጀርመን ቆሻሻን መለየት አስፈላጊ ነው።' },
+  { german: 'die Verschmutzung', amharic: 'ብክለት', pronunciation: 'ዲ ፌርሽሙጹንግ', level: 'B2', category: 'nature', example_de: 'Die Verschmutzung der Flüsse ist ein Problem.', example_am: 'የወንዞች ብክለት ችግር ነው።' },
+  { german: 'erneuerbar', amharic: 'ታዳሽ', pronunciation: 'ኤርኖይኤርባር', level: 'B2', category: 'nature', example_de: 'Wir brauchen mehr erneuerbare Energie.', example_am: 'ተጨማሪ ታዳሽ ኃይል ያስፈልገናል።' },
+  { german: 'die Ressource', amharic: 'ሀብት', pronunciation: 'ዲ ሬሱርሰ', level: 'B2', category: 'nature', example_de: 'Wasser ist eine wertvolle Ressource.', example_am: 'ውሃ ውድ ሀብት ነው።' },
+  { german: 'der Abfall', amharic: 'ቆሻሻ', pronunciation: 'ዴር አብፋል', level: 'B2', category: 'nature', example_de: 'Bitte trennen Sie den Abfall.', example_am: 'እባክዎ ቆሻሻውን ይለዩ።' },
+  { german: 'die Dürre', amharic: 'ድርቅ', pronunciation: 'ዲ ዲረ', level: 'B2', category: 'nature', example_de: 'Die Dürre hat die Ernte zerstört.', example_am: 'ድርቁ ሰብሉን አጥፍቷል።' },
+  { german: 'die Überschwemmung', amharic: 'ጎርፍ', pronunciation: 'ዲ ኢበርሽቬሙንግ', level: 'B2', category: 'nature', example_de: 'Nach dem Regen gab es eine Überschwemmung.', example_am: 'ከዝናቡ በኋላ ጎርፍ ነበር።' },
+  { german: 'nachhaltig', amharic: 'ዘላቂ', pronunciation: 'ናኽሃልቲሽ', level: 'B2', category: 'nature', example_de: 'Wir wollen nachhaltig leben.', example_am: 'ዘላቂ በሆነ መንገድ መኖር እንፈልጋለን።' },
+  { german: 'die Wahl', amharic: 'ምርጫ', pronunciation: 'ዲ ቫል', level: 'B2', category: 'education', example_de: 'Die nächste Wahl ist im Herbst.', example_am: 'የሚቀጥለው ምርጫ በመጸው ነው።' },
+  { german: 'die Partei', amharic: 'ፓርቲ', pronunciation: 'ዲ ፓርታይ', level: 'B2', category: 'education', example_de: 'Welche Partei hat gewonnen?', example_am: 'የትኛው ፓርቲ አሸነፈ?' },
+  { german: 'die Bevölkerung', amharic: 'ሕዝብ', pronunciation: 'ዲ ቤፎልከሩንግ', level: 'B2', category: 'education', example_de: 'Die Bevölkerung wächst.', example_am: 'ሕዝቡ እያደገ ነው።' },
+  { german: 'die Armut', amharic: 'ድህነት', pronunciation: 'ዲ አርሙት', level: 'B2', category: 'education', example_de: 'Viele Menschen leben in Armut.', example_am: 'ብዙ ሰዎች በድህነት ይኖራሉ።' },
+  { german: 'der Wohlstand', amharic: 'ብልጽግና', pronunciation: 'ዴር ቮልሽታንድ', level: 'B2', category: 'education', example_de: 'Bildung führt zu Wohlstand.', example_am: 'ትምህርት ወደ ብልጽግና ይመራል።' },
+  { german: 'die Menschenrechte', amharic: 'ሰብአዊ መብቶች', pronunciation: 'ዲ ሜንሸንሬሽተ', level: 'B2', category: 'education', example_de: 'Die Menschenrechte gelten für alle.', example_am: 'ሰብአዊ መብቶች ለሁሉም ይሠራሉ።' },
+  { german: 'die Toleranz', amharic: 'መቻቻል', pronunciation: 'ዲ ቶሌራንጽ', level: 'B2', category: 'education', example_de: 'Toleranz ist wichtig für das Zusammenleben.', example_am: 'መቻቻል ለአብሮ መኖር አስፈላጊ ነው።' },
+  { german: 'die Vielfalt', amharic: 'ብዝሃነት', pronunciation: 'ዲ ፊልፋልት', level: 'B2', category: 'education', example_de: 'Die kulturelle Vielfalt macht die Stadt interessant.', example_am: 'የባህል ብዝሃነቱ ከተማዋን አስደሳች ያደርጋታል።' },
+  { german: 'die Herkunft', amharic: 'ትውልድ / መነሻ', pronunciation: 'ዲ ሄርኩንፍት', level: 'B2', category: 'education', example_de: 'Die Herkunft spielt keine Rolle.', example_am: 'ትውልድ ቦታ ለውጥ አያመጣም።' },
+  { german: 'das Vorurteil', amharic: 'ቅድመ ፍርድ', pronunciation: 'ዳስ ፎርኡርታይል', level: 'B2', category: 'education', example_de: 'Wir müssen Vorurteile abbauen.', example_am: 'ቅድመ ፍርዶችን ማስወገድ አለብን።' },
+  { german: 'die Mehrheit', amharic: 'አብዛኛው', pronunciation: 'ዲ ሜርሃይት', level: 'B2', category: 'education', example_de: 'Die Mehrheit hat dafür gestimmt.', example_am: 'አብዛኛው ደግፎ ድምፅ ሰጥቷል።' },
+  { german: 'die Minderheit', amharic: 'አናሳ', pronunciation: 'ዲ ሚንደርሃይት', level: 'B2', category: 'education', example_de: 'Minderheiten haben die gleichen Rechte.', example_am: 'አናሳዎች እኩል መብት አላቸው።' },
+  { german: 'die Medien', amharic: 'መገናኛ ብዙኃን', pronunciation: 'ዲ ሜዲየን', level: 'B2', category: 'education', example_de: 'Die Medien berichten über die Wahl.', example_am: 'መገናኛ ብዙኃን ስለ ምርጫው ይዘግባሉ።' },
+  { german: 'die Quelle', amharic: 'ምንጭ', pronunciation: 'ዲ ክቬለ', level: 'B2', category: 'education', example_de: 'Prüfe immer die Quelle!', example_am: 'ምንጩን ሁልጊዜ አረጋግጥ!' },
+  { german: 'die Sendung', amharic: 'ፕሮግራም (የቴሌቪዥን/ሬዲዮ)', pronunciation: 'ዲ ዜንዱንግ', level: 'B2', category: 'education', example_de: 'Die Sendung beginnt gleich.', example_am: 'ፕሮግራሙ ወዲያው ይጀምራል።' },
+  { german: 'die Hochschule', amharic: 'ከፍተኛ ትምህርት ተቋም', pronunciation: 'ዲ ሆኽሹለ', level: 'B2', category: 'education', example_de: 'Sie studiert an einer Hochschule.', example_am: 'በከፍተኛ ትምህርት ተቋም ትማራለች።' },
+  { german: 'der Integrationskurs', amharic: 'የውህደት ኮርስ', pronunciation: 'ዴር ኢንተግራጺዮንስኩርስ', level: 'B2', category: 'education', example_de: 'Ich besuche einen Integrationskurs.', example_am: 'የውህደት ኮርስ እየተከታተልኩ ነው።' },
+  { german: 'die Kenntnisse', amharic: 'ዕውቀት', pronunciation: 'ዲ ኬንትኒሰ', level: 'B2', category: 'education', example_de: 'Ich habe gute Computerkenntnisse.', example_am: 'ጥሩ የኮምፒውተር ዕውቀት አለኝ።' },
+  { german: 'die Fähigkeit', amharic: 'ችሎታ', pronunciation: 'ዲ ፌሂሽካይት', level: 'B2', category: 'education', example_de: 'Sie hat viele Fähigkeiten.', example_am: 'ብዙ ችሎታዎች አሏት።' },
+  { german: 'die Forschung', amharic: 'ምርምር', pronunciation: 'ዲ ፎርሹንግ', level: 'B2', category: 'education', example_de: 'Die Forschung braucht viel Geld.', example_am: 'ምርምር ብዙ ገንዘብ ይፈልጋል።' },
+  { german: 'der Datenschutz', amharic: 'የግል መረጃ ጥበቃ', pronunciation: 'ዴር ዳተንሹጽ', level: 'B2', category: 'technology', example_de: 'Datenschutz ist in Europa sehr wichtig.', example_am: 'በአውሮፓ የግል መረጃ ጥበቃ በጣም አስፈላጊ ነው።' },
+  { german: 'die Digitalisierung', amharic: 'ዲጂታላይዜሽን', pronunciation: 'ዲ ዲጊታሊዚሩንግ', level: 'B2', category: 'technology', example_de: 'Die Digitalisierung verändert die Arbeitswelt.', example_am: 'ዲጂታላይዜሽን የሥራውን ዓለም ይቀይራል።' },
+  { german: 'notwendig', amharic: 'አስፈላጊ (የግድ)', pronunciation: 'ኖትቬንዲሽ', level: 'B2', category: 'adjectives', example_de: 'Ist das wirklich notwendig?', example_am: 'ይህ በእርግጥ አስፈላጊ ነው?' },
+  { german: 'offensichtlich', amharic: 'ግልጽ (የሚታይ)', pronunciation: 'ኦፈንዚሽትሊሽ', level: 'B2', category: 'adjectives', example_de: 'Der Fehler war offensichtlich.', example_am: 'ስህተቱ ግልጽ ነበር።' },
+  { german: 'gerecht', amharic: 'ፍትሐዊ', pronunciation: 'ገሬሽት', level: 'B2', category: 'adjectives', example_de: 'Das ist nicht gerecht.', example_am: 'ይህ ፍትሐዊ አይደለም።' },
+  { german: 'umfangreich', amharic: 'ሰፊ', pronunciation: 'ኡምፋንግራይሽ', level: 'B2', category: 'adjectives', example_de: 'Das Projekt ist sehr umfangreich.', example_am: 'ፕሮጀክቱ በጣም ሰፊ ነው።' },
+  { german: 'wirtschaftlich', amharic: 'ኢኮኖሚያዊ', pronunciation: 'ቪርትሻፍትሊሽ', level: 'B2', category: 'adjectives', example_de: 'Die wirtschaftliche Lage ist schwierig.', example_am: 'ኢኮኖሚያዊ ሁኔታው አስቸጋሪ ነው።' },
+  { german: 'gesellschaftlich', amharic: 'ማኅበራዊ', pronunciation: 'ገዜልሻፍትሊሽ', level: 'B2', category: 'adjectives', example_de: 'Das ist ein gesellschaftliches Problem.', example_am: 'ይህ ማኅበራዊ ችግር ነው።' },
+  { german: 'öffentlich', amharic: 'የሕዝብ', pronunciation: 'ኦፈንትሊሽ', level: 'B2', category: 'adjectives', example_de: 'Öffentliche Verkehrsmittel sind praktisch.', example_am: 'የሕዝብ ማመላለሻዎች ምቹ ናቸው።' },
+  { german: 'erforderlich', amharic: 'የሚያስፈልግ', pronunciation: 'ኤርፎርደርሊሽ', level: 'B2', category: 'adjectives', example_de: 'Ein Termin ist erforderlich.', example_am: 'ቀጠሮ ያስፈልጋል።' },
+  { german: 'ausführlich', amharic: 'ዝርዝር', pronunciation: 'አውስፊርሊሽ', level: 'B2', category: 'adjectives', example_de: 'Bitte erklären Sie es ausführlich.', example_am: 'እባክዎ በዝርዝር ያስረዱ።' },
+  { german: 'flexibel', amharic: 'ተለዋዋጭ', pronunciation: 'ፍሌክሲበል', level: 'B2', category: 'adjectives', example_de: 'Die Arbeitszeiten sind flexibel.', example_am: 'የሥራ ሰዓቶቹ ተለዋዋጭ ናቸው።' },
+  { german: 'selbstbewusst', amharic: 'በራስ የሚተማመን', pronunciation: 'ዜልብስትቤቩስት', level: 'B2', category: 'adjectives', example_de: 'Sie ist sehr selbstbewusst.', example_am: 'በራሷ በጣም ትተማመናለች።' },
+  { german: 'unabhängig', amharic: 'ራሱን የቻለ / ነፃ', pronunciation: 'ኡንአብሄንጊሽ', level: 'B2', category: 'adjectives', example_de: 'Ich möchte finanziell unabhängig sein.', example_am: 'በገንዘብ ራሴን መቻል እፈልጋለሁ።' },
+  { german: 'vorläufig', amharic: 'ጊዜያዊ', pronunciation: 'ፎርሎይፊሽ', level: 'B2', category: 'adjectives', example_de: 'Das ist nur eine vorläufige Lösung.', example_am: 'ይህ ጊዜያዊ መፍትሔ ብቻ ነው።' },
+  { german: 'dennoch', amharic: 'ሆኖም', pronunciation: 'ዴኖኽ', level: 'B2', category: 'conjunctions', example_de: 'Es war schwer, dennoch haben wir es geschafft.', example_am: 'ከባድ ነበር፤ ሆኖም ተሳክቶልናል።' },
+  { german: 'folglich', amharic: 'ስለሆነም', pronunciation: 'ፎልክሊሽ', level: 'B2', category: 'conjunctions', example_de: 'Er war krank, folglich konnte er nicht kommen.', example_am: 'ታሞ ነበር፤ ስለሆነም መምጣት አልቻለም።' },
+  { german: 'stattdessen', amharic: 'በምትኩ', pronunciation: 'ሽታትዴሰን', level: 'B2', category: 'conjunctions', example_de: 'Ich trinke keinen Kaffee, stattdessen trinke ich Tee.', example_am: 'ቡና አልጠጣም፤ በምትኩ ሻይ እጠጣለሁ።' },
+  { german: 'einerseits...andererseits', amharic: 'በአንድ በኩል...በሌላ በኩል', pronunciation: 'አይነርዛይትስ...አንደረርዛይትስ', level: 'B2', category: 'conjunctions', example_de: 'Einerseits ist die Stadt schön, andererseits ist sie teuer.', example_am: 'በአንድ በኩል ከተማዋ ውብ ናት፤ በሌላ በኩል ውድ ናት።' },
+  { german: 'nicht nur...sondern auch', amharic: '...ብቻ ሳይሆን ...ም', pronunciation: 'ኒሽት ኑር...ዞንደርን አውኽ', level: 'B2', category: 'conjunctions', example_de: 'Sie spricht nicht nur Deutsch, sondern auch Französisch.', example_am: 'ጀርመንኛ ብቻ ሳይሆን ፈረንሳይኛም ትናገራለች።' },
+  { german: 'sofern', amharic: '...ከሆነ', pronunciation: 'ዞፌርን', level: 'B2', category: 'conjunctions', example_de: 'Sofern Sie Zeit haben, rufen Sie mich an.', example_am: 'ጊዜ ካለዎት ይደውሉልኝ።' },
+  { german: 'indem', amharic: 'በማድረግ', pronunciation: 'ኢንዴም', level: 'B2', category: 'conjunctions', example_de: 'Man lernt eine Sprache, indem man viel spricht.', example_am: 'ቋንቋ የሚማረው ብዙ በመናገር ነው።' },
+  { german: 'sodass', amharic: 'ስለዚህም', pronunciation: 'ዞዳስ', level: 'B2', category: 'conjunctions', example_de: 'Es regnete stark, sodass wir zu Hause blieben.', example_am: 'በጣም ዘነበ፤ ስለዚህም ቤት ቀረን።' },
+  { german: 'hingegen', amharic: 'በአንጻሩ', pronunciation: 'ሂንጌገን', level: 'B2', category: 'conjunctions', example_de: 'Er wohnt in der Stadt, sie hingegen wohnt auf dem Land.', example_am: 'እሱ በከተማ ይኖራል፤ እሷ በአንጻሩ በገጠር ትኖራለች።' },
+  { german: 'sich einsetzen für', amharic: 'ለ...መታገል', pronunciation: 'ዚሽ አይንዜጸን ፊር', level: 'B2', category: 'verbs', example_de: 'Sie setzt sich für Frauenrechte ein.', example_am: 'ለሴቶች መብት ትታገላለች።' },
+  { german: 'sich verlassen auf', amharic: 'በ...መተማመን', pronunciation: 'ዚሽ ፌርላሰን አውፍ', level: 'B2', category: 'verbs', example_de: 'Du kannst dich auf mich verlassen.', example_am: 'በእኔ መተማመን ትችላለህ።' },
+  { german: 'betreffen', amharic: 'መመለከት (ጉዳይ)', pronunciation: 'ቤትሬፈን', level: 'B2', category: 'verbs', example_de: 'Diese Regel betrifft alle Mieter.', example_am: 'ይህ ደንብ ሁሉንም ተከራዮች ይመለከታል።' },
+  { german: 'fördern', amharic: 'ማበረታታት / መደገፍ', pronunciation: 'ፎርደርን', level: 'B2', category: 'verbs', example_de: 'Die Stadt fördert Sprachkurse.', example_am: 'ከተማዋ የቋንቋ ኮርሶችን ትደግፋለች።' },
+  { german: 'verursachen', amharic: 'ማስከተል', pronunciation: 'ፌርኡርዛኸን', level: 'B2', category: 'verbs', example_de: 'Der Sturm hat große Schäden verursacht.', example_am: 'አውሎ ነፋሱ ከፍተኛ ጉዳት አስከትሏል።' },
+  { german: 'überzeugen', amharic: 'ማሳመን', pronunciation: 'ኢበርጾይገን', level: 'B2', category: 'verbs', example_de: 'Er hat mich überzeugt.', example_am: 'አሳምኖኛል።' },
+  { german: 'genehmigen', amharic: 'መፍቀድ', pronunciation: 'ገኔሚገን', level: 'B2', category: 'verbs', example_de: 'Der Urlaub wurde genehmigt.', example_am: 'ዕረፍቱ ተፈቅዷል።' },
+  { german: 'nachweisen', amharic: 'በማስረጃ ማረጋገጥ', pronunciation: 'ናኽቫይዘን', level: 'B2', category: 'verbs', example_de: 'Sie müssen Ihre Deutschkenntnisse nachweisen.', example_am: 'የጀርመንኛ ዕውቀትዎን በማስረጃ ማረጋገጥ አለብዎት።' },
+  { german: 'beantragen', amharic: 'ማመልከት (ለፈቃድ፣ ለሰነድ)', pronunciation: 'ቤአንትራገን', level: 'B2', category: 'verbs', example_de: 'Ich möchte einen neuen Pass beantragen.', example_am: 'ለአዲስ ፓስፖርት ማመልከት እፈልጋለሁ።' },
+  { german: 'verlängern', amharic: 'ማራዘም / ማደስ', pronunciation: 'ፌርሌንገርን', level: 'B2', category: 'verbs', example_de: 'Ich muss mein Visum verlängern.', example_am: 'ቪዛዬን ማራዘም አለብኝ።' },
+  { german: 'einreichen', amharic: 'ማስገባት (ሰነድ)', pronunciation: 'አይንራይሸን', level: 'B2', category: 'verbs', example_de: 'Bitte reichen Sie die Unterlagen bis Montag ein.', example_am: 'እባክዎ ሰነዶቹን እስከ ሰኞ ያስገቡ።' },
+  { german: 'bestätigen', amharic: 'ማረጋገጥ', pronunciation: 'ቤሽቴቲገን', level: 'B2', category: 'verbs', example_de: 'Bitte bestätigen Sie den Termin.', example_am: 'እባክዎ ቀጠሮውን ያረጋግጡ።' },
+  { german: 'kündigen', amharic: 'ውል ማቋረጥ / ሥራ መልቀቅ', pronunciation: 'ኪንዲገን', level: 'B2', category: 'verbs', example_de: 'Ich habe meine Wohnung gekündigt.', example_am: 'የቤት ኪራይ ውሌን አቋርጫለሁ።' },
+  { german: 'einstellen', amharic: 'መቅጠር', pronunciation: 'አይንሽቴለን', level: 'B2', category: 'verbs', example_de: 'Die Firma stellt neue Mitarbeiter ein.', example_am: 'ድርጅቱ አዳዲስ ሠራተኞችን ይቀጥራል።' },
+  { german: 'sich erkundigen', amharic: 'መጠየቅ (መረጃ)', pronunciation: 'ዚሽ ኤርኩንዲገን', level: 'B2', category: 'verbs', example_de: 'Ich möchte mich nach dem Kurs erkundigen.', example_am: 'ስለ ኮርሱ መጠየቅ እፈልጋለሁ።' },
+  { german: 'widersprechen', amharic: 'መቃወም', pronunciation: 'ቪደርሽፕሬሸን', level: 'B2', category: 'verbs', example_de: 'Da muss ich Ihnen widersprechen.', example_am: 'በዚህ ላይ እርስዎን መቃወም አለብኝ።' },
+  { german: 'behaupten', amharic: 'አጥብቆ መናገር', pronunciation: 'ቤሃውፕተን', level: 'B2', category: 'verbs', example_de: 'Er behauptet, dass er recht hat.', example_am: 'ትክክል እንደሆነ አጥብቆ ይናገራል።' },
+  { german: 'ermöglichen', amharic: 'ማስቻል', pronunciation: 'ኤርሞክሊሸን', level: 'B2', category: 'verbs', example_de: 'Das Stipendium ermöglicht mir das Studium.', example_am: 'የትምህርት ዕድሉ መማር ያስችለኛል።' },
+  { german: 'berichten', amharic: 'መዘገብ', pronunciation: 'ቤሪሽተን', level: 'B2', category: 'verbs', example_de: 'Die Zeitung berichtet über den Unfall.', example_am: 'ጋዜጣው ስለ አደጋው ይዘግባል።' },
+  { german: 'veröffentlichen', amharic: 'ይፋ ማድረግ / ማሳተም', pronunciation: 'ፌርኦፈንትሊሸን', level: 'B2', category: 'verbs', example_de: 'Die Studie wurde gestern veröffentlicht.', example_am: 'ጥናቱ ትናንት ይፋ ሆኗል።' },
+  { german: 'die Ursache', amharic: 'ምክንያት', pronunciation: 'ዲ ኡርዛኸ', level: 'B2', category: 'everyday', example_de: 'Was ist die Ursache des Problems?', example_am: 'የችግሩ ምክንያት ምንድን ነው?' },
+  { german: 'die Folge', amharic: 'መዘዝ / ውጤት', pronunciation: 'ዲ ፎልገ', level: 'B2', category: 'everyday', example_de: 'Das hat schlimme Folgen.', example_am: 'ይህ መጥፎ መዘዝ አለው።' },
+  { german: 'die Absicht', amharic: 'ሐሳብ / ዓላማ', pronunciation: 'ዲ አብዚሽት', level: 'B2', category: 'everyday', example_de: 'Das war nicht meine Absicht.', example_am: 'ያ ሐሳቤ አልነበረም።' },
+  { german: 'die Bedingung', amharic: 'ቅድመ ሁኔታ', pronunciation: 'ዲ ቤዲንጉንግ', level: 'B2', category: 'everyday', example_de: 'Ich helfe dir unter einer Bedingung.', example_am: 'በአንድ ቅድመ ሁኔታ እረዳሃለሁ።' },
+  { german: 'der Zweck', amharic: 'ዓላማ', pronunciation: 'ዴር ጽቬክ', level: 'B2', category: 'everyday', example_de: 'Für welchen Zweck brauchen Sie das?', example_am: 'ይህን ለምን ዓላማ ይፈልጉታል?' },
+  { german: 'die Ansicht', amharic: 'አመለካከት', pronunciation: 'ዲ አንዚሽት', level: 'B2', category: 'everyday', example_de: 'Meiner Ansicht nach ist das richtig.', example_am: 'በእኔ አመለካከት ይህ ትክክል ነው።' },
+  { german: 'der Standpunkt', amharic: 'አቋም', pronunciation: 'ዴር ሽታንድፑንክት', level: 'B2', category: 'everyday', example_de: 'Ich verstehe Ihren Standpunkt.', example_am: 'አቋምዎን እረዳለሁ።' },
+  { german: 'das Verhältnis', amharic: 'ግንኙነት', pronunciation: 'ዳስ ፌርሄልትኒስ', level: 'B2', category: 'everyday', example_de: 'Ich habe ein gutes Verhältnis zu meinen Kollegen.', example_am: 'ከባልደረቦቼ ጋር ጥሩ ግንኙነት አለኝ።' },
+  { german: 'die Rücksicht', amharic: 'ለሌሎች ማሰብ', pronunciation: 'ዲ ሪክዚሽት', level: 'B2', category: 'everyday', example_de: 'Bitte nehmen Sie Rücksicht auf die Nachbarn.', example_am: 'እባክዎ ለጎረቤቶች ያስቡ።' },
+  { german: 'die Enttäuschung', amharic: 'ቅር መሰኘት', pronunciation: 'ዲ ኤንትቶይሹንግ', level: 'B2', category: 'emotions', example_de: 'Das Ergebnis war eine große Enttäuschung.', example_am: 'ውጤቱ በጣም ቅር አሰኝቶናል።' },
+  { german: 'die Erleichterung', amharic: 'እፎይታ', pronunciation: 'ዲ ኤርላይሽተሩንግ', level: 'B2', category: 'emotions', example_de: 'Was für eine Erleichterung!', example_am: 'እንዴት ያለ እፎይታ ነው!' },
+  { german: 'die Verzweiflung', amharic: 'ተስፋ መቁረጥ', pronunciation: 'ዲ ፌርጽቫይፍሉንግ', level: 'B2', category: 'emotions', example_de: 'Aus Verzweiflung hat er geweint.', example_am: 'ከተስፋ መቁረጥ የተነሳ አለቀሰ።' },
+  { german: 'das Heimweh', amharic: 'የሀገር ናፍቆት', pronunciation: 'ዳስ ሃይምቬ', level: 'B2', category: 'emotions', example_de: 'Am Anfang hatte ich starkes Heimweh.', example_am: 'መጀመሪያ ላይ ሀገሬ በጣም ናፍቆኝ ነበር።' },
+  { german: 'die Einsamkeit', amharic: 'ብቸኝነት', pronunciation: 'ዲ አይንዛምካይት', level: 'B2', category: 'emotions', example_de: 'Einsamkeit ist ein großes Problem.', example_am: 'ብቸኝነት ትልቅ ችግር ነው።' },
+  { german: 'jemandem die Daumen drücken', amharic: 'ለአንድ ሰው መልካም ዕድል መመኘት', pronunciation: 'ዬማንደም ዲ ዳውመን ድሪከን', level: 'B2', category: 'everyday', example_de: 'Ich drücke dir die Daumen für die Prüfung!', example_am: 'ለፈተናው መልካም ዕድል እመኝልሃለሁ!' },
+  { german: 'unter vier Augen', amharic: 'በግል (ሁለት ሰዎች ብቻ)', pronunciation: 'ኡንተር ፊር አውገን', level: 'B2', category: 'everyday', example_de: 'Können wir unter vier Augen sprechen?', example_am: 'በግል መነጋገር እንችላለን?' },
+  { german: 'Es kommt darauf an.', amharic: 'እንደ ሁኔታው ነው።', pronunciation: 'ኤስ ኮምት ዳራውፍ አን', level: 'B2', category: 'everyday', example_de: 'Kommst du mit? – Es kommt darauf an.', example_am: 'አብረህ ትመጣለህ? – እንደ ሁኔታው ነው።' },
+  { german: 'eine Rolle spielen', amharic: 'ለውጥ ማምጣት / ሚና መጫወት', pronunciation: 'አይነ ሮለ ሽፒለን', level: 'B2', category: 'everyday', example_de: 'Das Alter spielt keine Rolle.', example_am: 'ዕድሜ ለውጥ አያመጣም።' },
+  { german: 'nicht in Frage kommen', amharic: 'ፈጽሞ የማይታሰብ መሆን', pronunciation: 'ኒሽት ኢን ፍራገ ኮመን', level: 'B2', category: 'everyday', example_de: 'Das kommt nicht in Frage!', example_am: 'ይህ ፈጽሞ አይታሰብም!' },
+  { german: 'auf dem Laufenden halten', amharic: 'ወቅታዊ መረጃ መስጠት', pronunciation: 'አውፍ ዴም ላውፈንደን ሃልተን', level: 'B2', category: 'everyday', example_de: 'Ich halte dich auf dem Laufenden.', example_am: 'ወቅታዊ መረጃ እሰጥሃለሁ።' },
+  { german: 'ins Fettnäpfchen treten', amharic: 'ሳያውቁ አሳፋሪ ስህተት መሥራት', pronunciation: 'ኢንስ ፌትኔፕፍሸን ትሬተን', level: 'B2', category: 'everyday', example_de: 'Mit dieser Frage bin ich ins Fettnäpfchen getreten.', example_am: 'በዚህ ጥያቄ ሳላውቅ አሳፋሪ ስህተት ሠራሁ።' },
 ]
 export interface LessonSeed {
+  // Stable key used to sync edits to existing databases. Never change it once published.
+  slug: string
   title: string
   subtitle: string
   level: 'A1' | 'A2' | 'B1' | 'B2'
@@ -1022,6 +1178,7 @@ export interface LessonSeed {
 
 export const lessons: LessonSeed[] = [
   {
+    slug: 'sentence-structure',
     title: 'የጀርመንኛ ዓረፍተ-ነገር አወቃቀር',
     subtitle: 'Der Satzbau — ግሡ ሁልጊዜ ሁለተኛ ቦታ ላይ',
     level: 'A1',
@@ -1051,6 +1208,7 @@ export const lessons: LessonSeed[] = [
 | ጥገኛ ዓረፍተ-ነገር (Nebensatz) | መጨረሻ ቦታ |`,
   },
   {
+    slug: 'articles-der-die-das',
     title: 'የጀርመንኛ አርቲክሎች — Der, Die, Das',
     subtitle: 'የስም ጾታን በቀላሉ ማስታወስ',
     level: 'A1',
@@ -1079,6 +1237,7 @@ export const lessons: LessonSeed[] = [
 አዲስ ቃል ሲማሩ ሁልጊዜ ከአርቲክሉ ጋር ያጥኑ! "Haus" ብቻ ሳይሆን "**das** Haus" ብለው ያስታውሱ።`,
   },
   {
+    slug: 'present-tense-regular-verbs',
     title: 'የግሥ አርባ በአሁን ጊዜ',
     subtitle: 'Präsens — regelmäßige Verben',
     level: 'A1',
@@ -1108,6 +1267,7 @@ export const lessons: LessonSeed[] = [
 - **schlafen** (መተኛት)፦ ich schlafe, du **schläfst**, er **schläft**`,
   },
   {
+    slug: 'introducing-yourself',
     title: 'ራስን ማስተዋወቅ',
     subtitle: 'Sich vorstellen — የመጀመሪያ ውይይት',
     level: 'A1',
@@ -1133,6 +1293,7 @@ export const lessons: LessonSeed[] = [
 በጀርመን ባህል ኦፊሴላዊ በሆኑ ቦታዎች (ቢሮ፣ ሐኪም ቤት) ሰዎችን በ **"Sie"** (እርስዎ) መጥራት አክብሮት ነው። ጓደኞችና ወጣቶች እርስ በርስ **"du"** ይባባላሉ።`,
   },
   {
+    slug: 'dative-and-accusative',
     title: 'ዳቲቭ እና አኩዛቲቭ — መቼ የትኛውን?',
     subtitle: 'Dativ und Akkusativ verstehen',
     level: 'B1',
@@ -1169,6 +1330,7 @@ export const lessons: LessonSeed[] = [
 - Das Buch gehört **mir**. — መጽሐፉ የእኔ ነው።`,
   },
   {
+    slug: 'perfekt-past-tense',
     title: 'Perfekt — ያለፈ ጊዜን መናገር',
     subtitle: 'haben ወይስ sein?',
     level: 'A2',
@@ -1200,6 +1362,7 @@ export const lessons: LessonSeed[] = [
 በአማርኛ "ተምሬያለሁ" አንድ ቃል ነው፤ በጀርመንኛ ሁለት ክፍል ይሆናል፦ ረዳት ግሡ ሁለተኛ ቦታ፣ Partizip II መጨረሻ ላይ።`,
   },
   {
+    slug: 'plural-nouns',
     title: 'የብዙ ቁጥር አሠራር',
     subtitle: 'Der Plural — ብዙ ቁጥርን መፍጠር',
     level: 'A1',
@@ -1248,6 +1411,7 @@ export const lessons: LessonSeed[] = [
 አዲስ ቃል ሲማሩ ሁልጊዜ ብዙ ቁጥሩንም ያጥኑ — der Tisch, **die Tische** ብለው ያስታውሱ!`,
   },
   {
+    slug: 'personal-pronouns',
     title: 'ተውላጠ-ስሞች',
     subtitle: 'Personalpronomen — ich, du, er, sie, es',
     level: 'A1',
@@ -1292,6 +1456,7 @@ export const lessons: LessonSeed[] = [
 3. ___ bist Student. (ich / du / er) → **du**`,
   },
   {
+    slug: 'negation-nicht-kein',
     title: 'ማስተባበያ — nicht እና kein',
     subtitle: 'Verneinung — ማንኛውንም ዓረፍተ-ነገር ማስተባበል',
     level: 'A1',
@@ -1343,6 +1508,7 @@ export const lessons: LessonSeed[] = [
 3. Das ist ein Problem. → Das ist **kein** Problem.`,
   },
   {
+    slug: 'possessive-pronouns',
     title: 'ባለቤት ተውላጠ-ስሞች',
     subtitle: 'Possessivpronomen — mein, dein, sein, ihr',
     level: 'A1',
@@ -1383,6 +1549,7 @@ export const lessons: LessonSeed[] = [
 - euer Haus (ቤታችሁ) → eur**e** Schule (ትምህርት ቤታችሁ)`,
   },
   {
+    slug: 'modal-verbs',
     title: 'ሞዳል ግሦች',
     subtitle: 'Modalverben — können, müssen, dürfen, sollen, wollen',
     level: 'A2',
@@ -1430,6 +1597,7 @@ export const lessons: LessonSeed[] = [
 - **sollen** = ምክር ወይም የሌላ ሰው ፍላጎት፦ Du **sollst** mehr lernen. (ተጨማሪ ትማር ተብለሃል)`,
   },
   {
+    slug: 'separable-verbs',
     title: 'ተነጣይ ግሦች',
     subtitle: 'Trennbare Verben — aufstehen, einkaufen, ankommen',
     level: 'A2',
@@ -1474,6 +1642,7 @@ export const lessons: LessonSeed[] = [
 - einkaufen → ein**ge**kauft`,
   },
   {
+    slug: 'prepositions',
     title: 'መስተዋድዶች',
     subtitle: 'Präpositionen — in, auf, an, mit, zu',
     level: 'A2',
@@ -1520,6 +1689,7 @@ export const lessons: LessonSeed[] = [
 | ተለዋዋጭ | in, auf, an, neben, zwischen, vor, hinter, über, unter |`,
   },
   {
+    slug: 'subordinate-clauses',
     title: 'ተያያዥ ዓረፍተ-ነገሮች',
     subtitle: 'Nebensätze — weil, dass, wenn, ob, obwohl',
     level: 'B1',
@@ -1576,6 +1746,7 @@ export const lessons: LessonSeed[] = [
 - **Wenn** es regnet, **bleibe** ich zu Hause.`,
   },
   {
+    slug: 'praeteritum-simple-past',
     title: 'ፕሬተሪቱም — ቀላል ያለፈ ጊዜ',
     subtitle: 'Präteritum — war, hatte, konnte',
     level: 'B1',
@@ -1628,6 +1799,7 @@ export const lessons: LessonSeed[] = [
 ማስታወሻ፦ "Ich habe gekonnt" ከማለት "Ich **konnte**" ይቀላል! ስለዚህ ሞዳል ግሦችን ሁልጊዜ በ Präteritum ይጠቀሙ።`,
   },
   {
+    slug: 'reflexive-verbs',
     title: 'ተመላሽ ግሦች',
     subtitle: 'Reflexive Verben — sich waschen, sich freuen',
     level: 'B1',
@@ -1679,6 +1851,7 @@ export const lessons: LessonSeed[] = [
 - Nebensatz፦ ..., weil ich **mich** freue.`,
   },
   {
+    slug: 'adjective-declension',
     title: 'ቅጽል ማጎናጸፊያ',
     subtitle: 'Adjektivdeklination — gut, guter, gute, gutes',
     level: 'B1',
@@ -1726,6 +1899,7 @@ export const lessons: LessonSeed[] = [
 - Er hat **lange** Haare. (ረዥም ፀጉር አለው።)`,
   },
   {
+    slug: 'genitive-case',
     title: 'ጀኒቲቭ — የባለቤት ኬዝ',
     subtitle: 'Genitiv — des, der + wegen, trotz, während',
     level: 'B2',
@@ -1777,6 +1951,7 @@ export const lessons: LessonSeed[] = [
 - **Äthiopiens** Hauptstadt (የኢትዮጵያ ዋና ከተማ)`,
   },
   {
+    slug: 'comparative-superlative',
     title: 'ንጽጽር እና ከፍተኛ ደረጃ',
     subtitle: 'Komparativ und Superlativ — größer, am größten',
     level: 'B2',
@@ -1835,6 +2010,7 @@ export const lessons: LessonSeed[] = [
   (ብበልጥ ብማር ይበልጥ ጥሩ እናገራለሁ።)`,
   },
   {
+    slug: 'konjunktiv-ii',
     title: 'ኮንዩንክቲቭ II — ምኞት እና ትሁት ጥያቄ',
     subtitle: 'Konjunktiv II — würde, hätte, wäre',
     level: 'B2',
@@ -1888,6 +2064,7 @@ export const lessons: LessonSeed[] = [
 ለ FIDE ፈተና ትሁት ጥያቄ በጣም ይጠቅማል — ኮንዩንክቲቭ II ይጠቀሙ!`,
   },
   {
+    slug: 'passive-voice',
     title: 'ተገብሮ ድምጽ',
     subtitle: 'Passiv — werden + Partizip II',
     level: 'B2',
@@ -1940,6 +2117,7 @@ export const lessons: LessonSeed[] = [
 3. ደንቦች/ህጎች ላይ — Das Rauchen wird verboten.`,
   },
   {
+    slug: 'relative-clauses',
     title: 'ዘመድ ዓረፍተ-ነገሮች',
     subtitle: 'Relativsätze — der, die, das ለማገናኘት',
     level: 'B2',
@@ -2002,5 +2180,278 @@ export const lessons: LessonSeed[] = [
 በ FIDE ፈተና ሰነዶች Relativsatz በብዛት ይገኛል — ለምሳሌ፦
 - Die Person, **die** den Antrag gestellt hat, muss warten.
   (ማመልከቻ ያቀረበው ሰው መጠበቅ አለበት።)`,
+  },
+  {
+    slug: 'imperative',
+    title: 'ትእዛዝ እና ትሁት ጥያቄ',
+    subtitle: 'Imperativ — Komm! Kommt! Kommen Sie!',
+    level: 'A2',
+    category: 'ሰዋስው (Grammar)',
+    content: `በአማርኛ "ና!"፣ "ኑ!" እና "ይምጡ!" እንላለን — ለአንድ ሰው፣ ለብዙ ሰዎች እና በአክብሮት የተለያየ ቅርፅ አለ። ጀርመንኛም እንደዚሁ ሦስት የትእዛዝ (Imperativ) ቅርፆች አሉት። ትእዛዝ ለመመሪያ፣ ለምክር እና ለትሁት ጥያቄ ያገለግላል።
+
+## ሦስቱ ቅርፆች
+
+| ለማን? | አሠራር | ምሳሌ |
+|-------|--------|------|
+| du (አንተ/አንቺ) | የ du ቅርፅ፣ ያለ du እና ያለ -st | **Komm!** (ና!/ነይ!) |
+| ihr (እናንተ) | የ ihr ቅርፅ፣ ያለ ihr | **Kommt!** (ኑ!) |
+| Sie (እርስዎ) | የ Sie ቅርፅ + Sie | **Kommen Sie!** (ይምጡ!) |
+
+## የ du ቅርፅ እንዴት ይሠራል?
+
+ከ du ቅርፅ du እና መጨረሻውን -st ያስወግዱ፦
+
+- du kommst → **Komm!**
+- du machst → **Mach!**
+- du schreibst → **Schreib!**
+
+የግሡ ሥር በ -t ወይም -d ካለቀ -e ይጨመራል፦
+
+- du arbeitest → **Arbeite!**
+- du wartest → **Warte!**
+
+e ወደ i ወይም ie የሚቀየርባቸው ግሦች ለውጡን ይይዛሉ፦
+
+- du sprichst → **Sprich!**
+- du gibst → **Gib!**
+- du liest → **Lies!** (ሥሩ በ -s ስለሚያልቅ -t ብቻ ይወገዳል)
+
+ä ያላቸው ግሦች ግን umlaut ያጣሉ፦
+
+- du fährst → **Fahr!**
+- du schläfst → **Schlaf gut!**
+
+## ተነጣይ ግሦች
+
+ቅድመ-ቅጥያው (Präfix) ወደ መጨረሻ ይሄዳል፦
+
+- aufstehen → **Steh auf!** — ተነስ!
+- anrufen → **Ruf mich an!** — ደውልልኝ!
+- hereinkommen → **Kommen Sie herein!** — ይግቡ!
+
+## sein — ልዩ ግሥ
+
+| du | ihr | Sie |
+|----|-----|-----|
+| **Sei** ruhig! | **Seid** ruhig! | **Seien Sie** ruhig! |
+
+## በትህትና መጠየቅ
+
+ትእዛዝ ቀጥተኛ ሊሰማ ስለሚችል ብዙ ጊዜ **bitte** ይጨመራል፦
+
+- **Hilf mir bitte!** — እባክህ እርዳኝ!
+- **Warten Sie bitte einen Moment.** — እባክዎ ትንሽ ይጠብቁ።
+- **Mach bitte das Fenster zu.** — እባክህ መስኮቱን ዝጋ።
+
+## ማስታወሻ
+
+በአማርኛ ትእዛዝ ግሡ መጨረሻ ላይ ይመጣል (መስኮቱን **ዝጋ**)። በጀርመንኛ ግን ግሡ **መጀመሪያ** ቦታ ላይ ይመጣል (**Mach** das Fenster zu)።
+
+## ልምምድ
+
+ግሡን በቅንፍ ውስጥ ላለው ሰው ወደ ትእዛዝ ቀይሩት፦
+
+- (du) kommen → **Komm!**
+- (ihr) leise sein → **Seid leise!**
+- (Sie) Platz nehmen → **Nehmen Sie Platz!**
+- (du) das Buch lesen → **Lies das Buch!**
+- (du) früh aufstehen → **Steh früh auf!**
+- (ihr) die Hausaufgaben machen → **Macht die Hausaufgaben!**
+- (du) mir helfen → **Hilf mir!**
+- (Sie) das Formular ausfüllen → **Füllen Sie das Formular aus!**`,
+  },
+  {
+    slug: 'future-tense-werden',
+    title: 'የወደፊት ጊዜ',
+    subtitle: 'Futur I — werden + Infinitiv',
+    level: 'A2',
+    category: 'ሰዋስው (Grammar)',
+    content: `በአማርኛ ስለወደፊቱ ስንናገር ብዙ ጊዜ የአሁን ጊዜ ቅርፅ እንጠቀማለን፦ "ነገ እመጣለሁ"። ጀርመንኛም ተመሳሳይ ነው — ብዙ ጊዜ **Präsens + የጊዜ ቃል** በቂ ነው። ዕቅድን፣ ቃል መግባትን ወይም ግምትን ለማጉላት ግን **Futur I** እንጠቀማለን።
+
+## አሠራሩ፦ werden + Infinitiv
+
+**werden** ሁለተኛ ቦታ ላይ፣ ዋናው ግሥ (Infinitiv) መጨረሻ ላይ ይቀመጣል — ልክ እንደ ሞዳል ግሦች።
+
+| ተውላጠ-ስም | werden | ምሳሌ |
+|-----------|--------|------|
+| ich | werde | Ich **werde** Deutsch **lernen**. |
+| du | wirst | Du **wirst** es **schaffen**. |
+| er/sie/es | wird | Sie **wird** morgen **kommen**. |
+| wir | werden | Wir **werden** im Mai **umziehen**. |
+| ihr | werdet | Ihr **werdet** viel **lernen**. |
+| sie/Sie | werden | Sie **werden** uns **besuchen**. |
+
+## መቼ ይጠቀማሉ?
+
+### ዕቅድ እና ውሳኔ
+
+- **Ich werde nächstes Jahr eine Ausbildung machen.** — በሚቀጥለው ዓመት የሙያ ስልጠና እወስዳለሁ።
+
+### ቃል መግባት
+
+- **Ich werde dich anrufen.** — እደውልልሃለሁ (ቃል እገባለሁ)።
+
+### ግምት (ከ wohl ወይም bestimmt ጋር)
+
+- **Er wird wohl krank sein.** — ምናልባት ታሞ ይሆናል።
+- **Sie wird bestimmt zu Hause sein.** — በእርግጠኝነት ቤት ትሆናለች።
+
+## Präsens ወይስ Futur?
+
+የጊዜ ቃል (morgen, nächste Woche, bald) ካለ Präsens በቂ ነው፤ ትርጉሙ አንድ ነው፦
+
+- **Morgen gehe ich zum Arzt.** = **Morgen werde ich zum Arzt gehen.** — ነገ ወደ ሐኪም እሄዳለሁ።
+
+## ጥንቃቄ፦ werden ብቻውን
+
+werden ያለ ሌላ ግሥ ሲመጣ "መሆን / መለወጥ" ማለት ነው — ይህ Futur አይደለም፦
+
+- **Ich werde Ärztin.** — ሐኪም እሆናለሁ።
+- **Es wird kalt.** — እየቀዘቀዘ ነው።
+
+## በጥገኛ ዓረፍተ-ነገር
+
+በጥገኛ ዓረፍተ-ነገር ውስጥ werden ወደ መጨረሻ ይሄዳል፦
+
+- Ich glaube, dass es morgen regnen **wird**. — ነገ የሚዘንብ ይመስለኛል።
+
+## ልምምድ
+
+ዓረፍተ-ነገሩን ወደ Futur I ቀይሩት፦
+
+- Ich lerne jeden Tag. → **Ich werde jeden Tag lernen.**
+- Wir besuchen dich. → **Wir werden dich besuchen.**
+- Er findet eine Arbeit. → **Er wird eine Arbeit finden.**
+- Du bestehst die Prüfung. → **Du wirst die Prüfung bestehen.**
+- Ihr zieht nach Wien. → **Ihr werdet nach Wien ziehen.**
+- Sie kommen später. → **Sie werden später kommen.**
+- Es regnet morgen. → **Es wird morgen regnen.**`,
+  },
+  {
+    slug: 'connectors-deshalb-trotzdem',
+    title: 'ዓረፍተ-ነገሮችን ማያያዝ',
+    subtitle: 'und, aber, denn, sondern — deshalb, trotzdem',
+    level: 'A2',
+    category: 'ሰዋስው (Grammar)',
+    content: `ሁለት ዋና ዓረፍተ-ነገሮችን (Hauptsätze) ለማያያዝ ሁለት ዓይነት ቃላት አሉ። ልዩነታቸው **የግሡ ቦታ** ነው።
+
+## ዓይነት 1፦ ቦታ 0 — ቅደም ተከተሉ አይለወጥም
+
+**und, aber, oder, denn, sondern** ቦታ አይይዙም ("ቦታ 0")። ከእነሱ በኋላ መደበኛ ዓረፍተ-ነገር ይመጣል፦ ባለቤት፣ ከዚያ ግሥ።
+
+| ቃል | ትርጉም | ምሳሌ |
+|-----|--------|------|
+| **und** | እና | Ich koche **und** du deckst den Tisch. (እኔ አበስላለሁ፤ አንተ ጠረጴዛውን ታዘጋጃለህ።) |
+| **aber** | ግን | Die Wohnung ist schön, **aber** sie ist teuer. (ቤቱ ውብ ነው፤ ግን ውድ ነው።) |
+| **oder** | ወይም | Kommst du heute **oder** kommst du morgen? (ዛሬ ትመጣለህ ወይስ ነገ?) |
+| **denn** | ምክንያቱም | Ich bleibe zu Hause, **denn** ich bin krank. (ቤት እቆያለሁ፤ ምክንያቱም ታምሜያለሁ።) |
+| **sondern** | ...ሳይሆን (ከ nicht/kein በኋላ) | Ich komme nicht aus Kenia, **sondern** aus Äthiopien. (ከኬንያ ሳይሆን ከኢትዮጵያ ነኝ።) |
+
+## ዓይነት 2፦ ቦታ 1 — ግሡ ወዲያው ይከተላል
+
+**deshalb, trotzdem, dann, außerdem** ቦታ 1ን ይይዛሉ። ግሡ ሁለተኛ ቦታ ላይ መቆየት ስላለበት **ግሥ፣ ከዚያ ባለቤት** ይመጣል፦
+
+| ቃል | ትርጉም | ምሳሌ |
+|-----|--------|------|
+| **deshalb** | ስለዚህ | Ich bin krank, **deshalb bleibe ich** zu Hause. (ታምሜያለሁ፤ ስለዚህ ቤት እቆያለሁ።) |
+| **trotzdem** | ቢሆንም | Es regnet, **trotzdem gehen wir** spazieren. (እየዘነበ ነው፤ ቢሆንም ለእግር ጉዞ እንወጣለን።) |
+| **dann** | ከዚያ | Ich frühstücke, **dann fahre ich** zur Arbeit. (ቁርስ እበላለሁ፤ ከዚያ ወደ ሥራ እሄዳለሁ።) |
+| **außerdem** | በተጨማሪ | Die Wohnung ist groß, **außerdem ist sie** billig. (ቤቱ ትልቅ ነው፤ በተጨማሪም ርካሽ ነው።) |
+
+## denn ወይስ weil?
+
+ሁለቱም "ምክንያቱም" ማለት ናቸው፤ የግሡ ቦታ ግን ይለያያል፦
+
+- ..., **denn** ich **bin** krank. — ግሡ ሁለተኛ ቦታ
+- ..., **weil** ich krank **bin**. — ግሡ መጨረሻ ላይ (የ B1 ትምህርቱን "ተያያዥ ዓረፍተ-ነገሮች" ይመልከቱ)
+
+## ማስታወሻ
+
+በአማርኛ "ስለዚህ" ወይም "ቢሆንም" ሲመጣ የቃላቱ ቅደም ተከተል አይለወጥም። በጀርመንኛ ግን deshalb ወይም trotzdem ዓረፍተ-ነገሩን ሲጀምሩ ግሡ ወዲያው ይከተላል፦ **deshalb bleibe ich** ትክክል ነው፤ "deshalb ich bleibe" ስህተት ነው።
+
+## ማጠቃለያ
+
+| ቦታ | ቃላት | ቅደም ተከተል |
+|-----|------|------------|
+| ቦታ 0 | und, aber, oder, denn, sondern | ቃል + ባለቤት + ግሥ |
+| ቦታ 1 | deshalb, trotzdem, dann, außerdem | ቃል + ግሥ + ባለቤት |
+
+## ልምምድ
+
+ሁለቱን ዓረፍተ-ነገሮች በቅንፍ ውስጥ ባለው ቃል አያይዙ፦
+
+- Ich bin müde. Ich gehe ins Bett. (deshalb) → Ich bin müde, **deshalb gehe ich** ins Bett.
+- Ich lerne Deutsch. Ich arbeite in Zürich. (denn) → Ich lerne Deutsch, **denn ich arbeite** in Zürich.
+- Das Essen ist teuer. Es schmeckt gut. (aber) → Das Essen ist teuer, **aber es schmeckt** gut.
+- Er hat keine Zeit. Er hilft mir. (trotzdem) → Er hat keine Zeit, **trotzdem hilft er** mir.
+- Ich trinke keinen Kaffee. Ich trinke Tee. (sondern) → Ich trinke keinen Kaffee, **sondern** Tee.
+- Ich kaufe ein. Ich koche. (dann) → Ich kaufe ein, **dann koche ich**.`,
+  },
+  {
+    slug: 'position-verbs-stellen-stehen',
+    title: 'ማስቀመጥ እና መገኘት',
+    subtitle: 'stellen/stehen, legen/liegen, hängen — Wohin? oder Wo?',
+    level: 'A2',
+    category: 'ሰዋስው (Grammar)',
+    content: `በአማርኛ ለሁሉም ነገር "አስቀመጥኩት" እና "እዚያ አለ" እንላለን። ጀርመንኛ ግን አንድ ነገር **እንዴት** እንደተቀመጠ ይለያል — ቆሞ፣ ተጋድሞ ወይስ ተሰቅሎ። ከዚህ ጋር ተለዋዋጭ መስተዋድዶች (in, auf, an, neben, ...) Akkusativ ወይም Dativ ይወስዳሉ።
+
+## ሁለት ዓይነት ግሦች
+
+| ድርጊት (Wohin? → Akkusativ) | ሁኔታ (Wo? → Dativ) | ለምን ዓይነት ነገር? |
+|---------------------------|------------------|-----------------|
+| **stellen** (ማቆም) | **stehen** (ቆሞ መሆን) | ቀጥ ብሎ የሚቆም፦ ጠርሙስ፣ ወንበር፣ መብራት |
+| **legen** (ማጋደም) | **liegen** (ተጋድሞ መሆን) | ተጋድሞ የሚቀመጥ፦ መጽሐፍ፣ ስልክ፣ ቁልፍ |
+| **hängen** (መስቀል) | **hängen** (ተሰቅሎ መሆን) | የሚሰቀል፦ ሥዕል፣ ጃኬት |
+| **setzen** (ማስቀመጥ) | **sitzen** (ተቀምጦ መሆን) | ሰው፦ ልጅ፣ እንግዳ |
+
+## ድርጊት → Akkusativ
+
+ግሡ እንቅስቃሴን ያሳያል፤ ጥያቄው **Wohin?** (ወዴት?) ነው፦
+
+- Ich **stelle** die Flasche **auf den** Tisch. — ጠርሙሱን ጠረጴዛው ላይ አቆማለሁ።
+- Ich **lege** das Buch **auf den** Tisch. — መጽሐፉን ጠረጴዛው ላይ አስቀምጣለሁ።
+- Ich **hänge** das Bild **an die** Wand. — ሥዕሉን ግድግዳው ላይ እሰቅላለሁ።
+
+## ሁኔታ → Dativ
+
+ግሡ ቦታን ያሳያል፤ ጥያቄው **Wo?** (የት?) ነው፦
+
+- Die Flasche **steht auf dem** Tisch. — ጠርሙሱ ጠረጴዛው ላይ ቆሟል።
+- Das Buch **liegt auf dem** Tisch. — መጽሐፉ ጠረጴዛው ላይ አለ።
+- Das Bild **hängt an der** Wand. — ሥዕሉ ግድግዳው ላይ ተሰቅሏል።
+
+## የአርቲክል ለውጥ
+
+| | der | die | das |
+|---|-----|-----|-----|
+| Akkusativ (Wohin?) | auf **den** Tisch | an **die** Wand | in **das** (ins) Regal |
+| Dativ (Wo?) | auf **dem** Tisch | an **der** Wand | in **dem** (im) Regal |
+
+## ያለፈ ጊዜ (Perfekt)
+
+| ድርጊት | ሁኔታ |
+|-------|------|
+| hat gestellt | hat gestanden |
+| hat gelegt | hat gelegen |
+| hat gehängt | hat gehangen |
+| hat gesetzt | hat gesessen |
+
+በደቡብ ጀርመን፣ በኦስትሪያ እና በስዊዘርላንድ ሁኔታን የሚገልጹት ግሦች ብዙ ጊዜ sein ይወስዳሉ፦ **ist** gestanden, **ist** gelegen, **ist** gesessen።
+
+## ማስታወሻ
+
+በአማርኛ "አስቀመጥኩ" ለሁሉም ይሠራል። በጀርመንኛ ግን ነገሩ እንዴት እንዳለ ማሰብ ያስፈልጋል፦ ጠርሙስ ይቆማል (**steht**)፣ ስልክ ይጋደማል (**liegt**)።
+
+## ልምምድ
+
+ትክክለኛውን ግሥ እና አርቲክል ይምረጡ፦
+
+- Das Handy ___ auf ___ Tisch. → Das Handy **liegt** auf **dem** Tisch.
+- Ich ___ die Tasse in ___ Schrank. → Ich **stelle** die Tasse in **den** Schrank.
+- Die Jacke ___ an ___ Tür. → Die Jacke **hängt** an **der** Tür.
+- Er ___ den Schlüssel auf ___ Kommode. → Er **legt** den Schlüssel auf **die** Kommode.
+- Die Lampe ___ neben ___ Bett. → Die Lampe **steht** neben **dem** Bett.
+- Wir ___ das Foto an ___ Wand. → Wir **hängen** das Foto an **die** Wand.
+- Das Kind ___ auf ___ Sofa. → Das Kind **sitzt** auf **dem** Sofa.`,
   },
 ]

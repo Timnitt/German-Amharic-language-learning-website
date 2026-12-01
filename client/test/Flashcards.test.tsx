@@ -126,4 +126,34 @@ describe('Flashcards', () => {
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
     expect(attempts).toBe(2)
   })
+
+  it('shows the cards and an API error in the chosen language', async () => {
+    localStorage.setItem('lang', 'en')
+    mockFetch({ 'GET /api/vocabulary?level=A1': { status: 500, body: {} } })
+    renderFlashcards()
+    expect(await screen.findByRole('alert')).toHaveTextContent('The service ran into a problem. Please try again later.')
+    expect(screen.getByRole('button', { name: 'Try again' })).toBeInTheDocument()
+    expect(document.title).toBe('Flashcards | German-Amharic Language Hub')
+  })
+
+  it('shows the example sentence and pronunciation on the back when the word has them', async () => {
+    const full = word(1, 'Haus', 'ቤት', { pronunciation: 'ሃውስ', example_de: 'Das Haus ist groß.' })
+    mockFetch({ 'GET /api/vocabulary?level=A1': { body: { items: [full] } } })
+    renderFlashcards()
+    await screen.findByText('ካርድ 1 / 1')
+    await userEvent.click(cardButton())
+
+    expect(screen.getByText('„Das Haus ist groß.“')).toBeInTheDocument()
+    expect(document.querySelector('p.sr-only')).toHaveTextContent('ቤት, አነባበብ ሃውስ')
+  })
+
+  it('announces only the translation when the word has no pronunciation or example', async () => {
+    mockFetch({ 'GET /api/vocabulary?level=A1': { body: { items: [word(2, 'Wasser', 'ውሃ')] } } })
+    renderFlashcards()
+    await screen.findByText('ካርድ 1 / 1')
+    await userEvent.click(cardButton())
+
+    expect(document.querySelector('p.sr-only')).toHaveTextContent(/^ውሃ$/)
+    expect(screen.queryByText(/„/)).not.toBeInTheDocument()
+  })
 })

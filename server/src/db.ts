@@ -2,6 +2,7 @@ import 'dotenv/config'
 import { createClient, type Client } from '@libsql/client'
 import path from 'node:path'
 import fs from 'node:fs'
+import { lessons as seedLessons } from './seedData.js'
 
 const DATA_DIR = process.env.DATA_DIR || path.join(process.cwd(), 'data')
 fs.mkdirSync(DATA_DIR, { recursive: true })
@@ -25,7 +26,8 @@ const VOCABULARY_COLUMNS = `
     level TEXT NOT NULL CHECK (level IN ('A1', 'A2', 'B1', 'B2')),
     category TEXT NOT NULL,
     example_de TEXT NOT NULL DEFAULT '',
-    example_am TEXT NOT NULL DEFAULT ''`
+    example_am TEXT NOT NULL DEFAULT '',
+    seed_hash TEXT`
 
 const LESSONS_COLUMNS = `
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -34,7 +36,9 @@ const LESSONS_COLUMNS = `
     level TEXT NOT NULL CHECK (level IN ('A1', 'A2', 'B1', 'B2')),
     category TEXT NOT NULL,
     content TEXT NOT NULL,
-    created_at TEXT NOT NULL DEFAULT (datetime('now'))`
+    created_at TEXT NOT NULL DEFAULT (datetime('now')),
+    slug TEXT,
+    seed_hash TEXT`
 
 await db.executeMultiple(`
   CREATE TABLE IF NOT EXISTS users (
@@ -144,6 +148,47 @@ for (const [table, columns] of [
   console.log(`Migrated ${table}: level check now allows B2`)
 }
 
+// Seed sync columns: vocabulary/lessons get a seed_hash, lessons a stable slug that
+// seed.ts matches on. Rows that predate the columns get NULL and are synced once.
+for (const [table, wanted] of [
+  ['vocabulary', ['seed_hash']],
+  ['lessons', ['slug', 'seed_hash']],
+] as const) {
+  const existing = await columnNames(table)
+  const missing = wanted.filter((c) => !existing.includes(c))
+  if (missing.length === 0) continue
+  await db.batch(
+    missing.map((c) => `ALTER TABLE ${table} ADD COLUMN ${c} TEXT`),
+    'write',
+  )
+  console.log(`Migrated ${table}: added ${missing.join(', ')}`)
+}
+
+// Unique index before the backfill, so a bad backfill fails instead of storing duplicates.
+// SQLite allows any number of NULL slugs (lessons not in the seed).
+await db.execute('CREATE UNIQUE INDEX IF NOT EXISTS lessons_slug_unique ON lessons(slug)')
+
+// Backfill slugs of existing lessons by matching their title to the seed. If a title is
+// duplicated only the oldest row gets the slug; the rest stay NULL and are left alone.
+const unslugged = await db.execute(
+  'SELECT COUNT(*) AS c FROM lessons WHERE slug IS NULL AND title IN (SELECT value FROM json_each(?))',
+  [JSON.stringify(seedLessons.map((l) => l.title))],
+)
+if (Number(unslugged.rows[0].c) > 0) {
+  const results = await db.batch(
+    seedLessons.map((l) => ({
+      sql: `UPDATE lessons SET slug = @slug
+            WHERE id = (SELECT MIN(id) FROM lessons WHERE title = @title)
+              AND slug IS NULL
+              AND NOT EXISTS (SELECT 1 FROM lessons WHERE slug = @slug)`,
+      args: { slug: l.slug, title: l.title },
+    })),
+    'write',
+  )
+  const filled = results.reduce((n, r) => n + r.rowsAffected, 0)
+  if (filled > 0) console.log(`Backfilled ${filled} lesson slugs`)
+}
+
 type Args = Record<string, unknown> | unknown[]
 
 export async function all<T = unknown>(sql: string, args: Args = []): Promise<T[]> {
@@ -172,6 +217,10 @@ export async function batch(statements: { sql: string; args?: Args }[]): Promise
   )
 }
 
+// Columns sent to clients. seed_hash and slug are internal to seed sync.
+export const VOCAB_FIELDS = 'id, german, amharic, pronunciation, level, category, example_de, example_am'
+export const LESSON_FIELDS = 'id, title, subtitle, level, category, content, created_at'
+
 export interface UserRow {
   id: number
   name: string
@@ -189,6 +238,7 @@ export interface VocabRow {
   category: string
   example_de: string
   example_am: string
+  seed_hash?: string | null
 }
 
 export interface LessonRow {
@@ -199,4 +249,6 @@ export interface LessonRow {
   category: string
   content: string
   created_at: string
+  slug?: string | null
+  seed_hash?: string | null
 }

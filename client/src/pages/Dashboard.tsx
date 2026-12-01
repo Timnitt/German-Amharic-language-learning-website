@@ -6,6 +6,7 @@ import ErrorMessage from '../components/ErrorMessage'
 import Spinner from '../components/Spinner'
 import { usePageTitle } from '../usePageTitle'
 import type { DashboardStats, QuizResult, LessonSummary, LessonCompletion } from '../types'
+import { useI18n } from '../i18n'
 
 function StatCard({ label, value, accent }: { label: string; value: string | number; accent?: boolean }) {
   return (
@@ -21,6 +22,7 @@ function StatCard({ label, value, accent }: { label: string; value: string | num
 }
 
 export default function Dashboard() {
+  const { t } = useI18n()
   usePageTitle('ዳሽቦርድ')
   const { user } = useAuth()
   const [stats, setStats] = useState<DashboardStats | null>(null)
@@ -71,13 +73,13 @@ export default function Dashboard() {
     <div className="max-w-5xl mx-auto px-6 py-12">
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
         <div>
-          <h1 className="text-3xl font-black text-gray-900 dark:text-gray-100 mb-2">ሰላም {user?.name}! 👋</h1>
-          <p className="text-gray-500 dark:text-gray-400 font-medium">የመማር እድገትዎ ማጠቃለያ ይኸውና።</p>
+          <h1 className="text-3xl font-black text-gray-900 dark:text-gray-100 mb-2">{t('ሰላም {name}! 👋', { name: user?.name ?? '' })}</h1>
+          <p className="text-gray-500 dark:text-gray-400 font-medium">{t('የመማር እድገትዎ ማጠቃለያ ይኸውና።')}</p>
         </div>
         {stats.currentStreak > 0 && (
           <div className="bg-amber-50 dark:bg-amber-950/40 border-2 border-amber-200 dark:border-amber-900 handwritten-border px-5 py-3 text-center">
             <div className="text-2xl font-black text-amber-700 dark:text-amber-300">🔥 {stats.currentStreak}</div>
-            <div className="text-xs font-semibold text-amber-600 dark:text-amber-400 mt-0.5">ተከታታይ ቀናት</div>
+            <div className="text-xs font-semibold text-amber-600 dark:text-amber-400 mt-0.5">{t('ተከታታይ ቀናት')}</div>
           </div>
         )}
       </div>
@@ -90,9 +92,9 @@ export default function Dashboard() {
           <div className="flex items-center justify-between">
             <div>
               <span className="text-lg font-black text-blue-800 dark:text-blue-300">
-                {stats.dueToday} ቃላት ለዛሬ ይጠብቃሉ
+                {t('{n} ቃላት ለዛሬ ይጠብቃሉ', { n: stats.dueToday })}
               </span>
-              <p className="text-sm text-blue-600 dark:text-blue-400 mt-1">አሁን ክለሳ ይጀምሩ →</p>
+              <p className="text-sm text-blue-600 dark:text-blue-400 mt-1">{t('አሁን ክለሳ ይጀምሩ →')}</p>
             </div>
             <span className="text-3xl group-hover:scale-110 transition-transform">📖</span>
           </div>
@@ -100,15 +102,15 @@ export default function Dashboard() {
       )}
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
-        <StatCard label="የተለማመዷቸው ቃላት" value={`${stats.reviewed}/${stats.totalVocab}`} accent />
-        <StatCard label="የተካኑ ቃላት" value={stats.mastered} />
-        <StatCard label="ትክክለኛነት" value={`${stats.accuracy}%`} />
-        <StatCard label="አማካይ የፈተና ውጤት" value={`${stats.quizAverage}%`} />
+        <StatCard label={t('የተለማመዷቸው ቃላት')} value={`${stats.reviewed}/${stats.totalVocab}`} accent />
+        <StatCard label={t('የተካኑ ቃላት')} value={stats.mastered} />
+        <StatCard label={t('ትክክለኛነት')} value={`${stats.accuracy}%`} />
+        <StatCard label={t('አማካይ የፈተና ውጤት')} value={`${stats.quizAverage}%`} />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
         <section className="bg-paper dark:bg-night-raised border-2 border-gray-300/80 dark:border-gray-700 handwritten-border p-6">
-          <h2 className="text-xl font-black text-gray-900 dark:text-gray-100 mb-5">እድገት በደረጃ</h2>
+          <h2 className="text-xl font-black text-gray-900 dark:text-gray-100 mb-5">{t('እድገት በደረጃ')}</h2>
           <div className="space-y-4">
             {stats.byLevel.map((row) => {
               const pct = row.total ? Math.round((row.reviewed / row.total) * 100) : 0
@@ -130,10 +132,10 @@ export default function Dashboard() {
         </section>
 
         <section className="bg-paper dark:bg-night-raised border-2 border-gray-300/80 dark:border-gray-700 handwritten-border p-6">
-          <h2 className="text-xl font-black text-gray-900 dark:text-gray-100 mb-5">የሚከብዱ ቃላት</h2>
+          <h2 className="text-xl font-black text-gray-900 dark:text-gray-100 mb-5">{t('የሚከብዱ ቃላት')}</h2>
           {stats.weakest.length === 0 ? (
             <p className="text-gray-400 dark:text-gray-400">
-              እስካሁን የተሳሳቱት ቃል የለም — ጥሩ ስራ! 🎉
+              {t('እስካሁን የተሳሳቱት ቃል የለም — ጥሩ ስራ! 🎉')}
             </p>
           ) : (
             <ul className="space-y-3">
@@ -154,7 +156,7 @@ export default function Dashboard() {
             to="/flashcards"
             className="mt-6 inline-block text-sm font-bold text-blue-700 dark:text-blue-400 hover:underline"
           >
-            መለማመዱን ይቀጥሉ →
+            {t('መለማመዱን ይቀጥሉ →')}
           </Link>
         </section>
       </div>
@@ -162,7 +164,7 @@ export default function Dashboard() {
       {lessons.length > 0 && (
         <section className="bg-paper dark:bg-night-raised border-2 border-gray-300/80 dark:border-gray-700 handwritten-border p-6 mb-12">
           <h2 className="text-xl font-black text-gray-900 dark:text-gray-100 mb-5">
-            የትምህርት እድገት ({completedIds.size}/{lessons.length})
+            {t('የትምህርት እድገት ({done}/{total})', { done: completedIds.size, total: lessons.length })}
           </h2>
           <div className="space-y-3">
             {lessons.map((lesson) => {
@@ -201,13 +203,13 @@ export default function Dashboard() {
 
       <section className="bg-paper dark:bg-night-raised border-2 border-gray-300/80 dark:border-gray-700 handwritten-border p-6">
         <h2 className="text-xl font-black text-gray-900 dark:text-gray-100 mb-5">
-          የፈተና ታሪክ ({stats.quizCount})
+          {t('የፈተና ታሪክ ({n})', { n: stats.quizCount })}
         </h2>
         {history.length === 0 ? (
           <p className="text-gray-400 dark:text-gray-400">
-            እስካሁን ፈተና አልወሰዱም።{' '}
+            {t('እስካሁን ፈተና አልወሰዱም።')}{' '}
             <Link to="/quiz" className="font-bold text-blue-700 dark:text-blue-400 underline">
-              የመጀመሪያዎን ይውሰዱ!
+              {t('የመጀመሪያዎን ይውሰዱ!')}
             </Link>
           </p>
         ) : (
@@ -215,10 +217,10 @@ export default function Dashboard() {
             <table className="w-full text-left">
               <thead>
                 <tr className="text-sm text-gray-400 dark:text-gray-400 border-b-2 border-gray-200 dark:border-gray-800">
-                  <th className="py-2 pr-4 font-semibold">ቀን</th>
-                  <th className="py-2 pr-4 font-semibold">ደረጃ</th>
-                  <th className="py-2 pr-4 font-semibold">ውጤት</th>
-                  <th className="py-2 font-semibold">በመቶኛ</th>
+                  <th className="py-2 pr-4 font-semibold">{t('ቀን')}</th>
+                  <th className="py-2 pr-4 font-semibold">{t('ደረጃ')}</th>
+                  <th className="py-2 pr-4 font-semibold">{t('ውጤት')}</th>
+                  <th className="py-2 font-semibold">{t('በመቶኛ')}</th>
                 </tr>
               </thead>
               <tbody>

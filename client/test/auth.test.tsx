@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest'
-import { act, screen } from '@testing-library/react'
+import { describe, expect, it, vi } from 'vitest'
+import { act, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import Login from '../src/pages/Login'
 import { useAuth } from '../src/AuthContext'
@@ -101,5 +101,23 @@ describe('Login page', () => {
     expect(fetchMock.bodiesFor('POST /api/auth/login')).toEqual([
       { email: 'demo@example.com', password: 'demo1234' },
     ])
+  })
+
+  it('shows an error when the demo login fails', async () => {
+    mockFetch({ 'POST /api/auth/login': { status: 500, body: {} } })
+    renderPage(<Login />, { url: '/login', path: '/login' })
+
+    await userEvent.click(screen.getByRole('button', { name: /Try Demo/ }))
+
+    expect(await screen.findByText('የአገልግሎት ችግር አጋጥሟል። እባክዎ ቆይተው እንደገና ይሞክሩ።')).toBeInTheDocument()
+    expect(screen.getByTestId('location')).toHaveTextContent('/login')
+  })
+})
+
+describe('useAuth', () => {
+  it('refuses to run outside an AuthProvider', () => {
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {})
+    expect(() => render(<WhoAmI />)).toThrow('useAuth must be used within AuthProvider')
+    spy.mockRestore()
   })
 })
