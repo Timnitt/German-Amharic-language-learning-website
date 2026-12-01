@@ -208,6 +208,9 @@ const en: Record<string, string> = {
   "← ቀዳሚ": "← Previous",
   "ገጽ {page} / {pages} · {total} ቃላት": "Page {page} / {pages} · {total} words",
   "ቀጣይ →": "Next →",
+  "አዳምጥ": "Listen",
+  "አጠራሩን ያዳምጡ": "Listen to the pronunciation",
+  "ምሳሌውን ያዳምጡ": "Listen to the example",
 }
 
 export default en

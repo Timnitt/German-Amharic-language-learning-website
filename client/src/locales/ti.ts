@@ -209,6 +209,9 @@ const ti: Record<string, string> = {
   "← ቀዳሚ": "← ዝሓለፈ",
   "ገጽ {page} / {pages} · {total} ቃላት": "ገጽ {page} / {pages} · {total} ቃላት",
   "ቀጣይ →": "ዝቕጽል →",
+  "አዳምጥ": "ስማዕ",
+  "አጠራሩን ያዳምጡ": "ኣነባብባ ስምዑ",
+  "ምሳሌውን ያዳምጡ": "ኣብነት ስምዑ",
 }
 
 export default ti

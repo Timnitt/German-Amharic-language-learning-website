@@ -5,6 +5,7 @@ import ErrorMessage from '../components/ErrorMessage'
 import { usePageTitle } from '../usePageTitle'
 import type { VocabEntry, VocabMeta } from '../types'
 import { useI18n } from '../i18n'
+import SpeakButton from '../components/SpeakButton'
 
 const categoryLabels: Record<string, string> = {
   greetings: 'ሰላምታ',
@@ -167,7 +168,10 @@ export default function Vocabulary() {
             >
               <div className="flex justify-between items-start mb-2">
                 <div>
-                  <div className="text-xl font-bold text-gray-900 dark:text-gray-100">{word.german}</div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-xl font-bold text-gray-900 dark:text-gray-100">{word.german}</span>
+                    <SpeakButton text={word.german} />
+                  </div>
                   <div className="text-lg text-blue-800 dark:text-blue-300 font-semibold">{word.amharic}</div>
                   {word.pronunciation && (
                     <div className="text-sm text-gray-400 dark:text-gray-400">{t('አነባበብ፦')} {word.pronunciation}</div>
@@ -184,7 +188,10 @@ export default function Vocabulary() {
               </div>
               {word.example_de && (
                 <div className="mt-3 pt-3 border-t border-gray-200 dark:border-gray-800 text-sm">
-                  <p className="text-gray-700 dark:text-gray-300 italic">„{word.example_de}“</p>
+                  <p className="text-gray-700 dark:text-gray-300 italic">
+                    „{word.example_de}“{' '}
+                    <SpeakButton text={word.example_de} label="ምሳሌውን ያዳምጡ" className="ml-1 align-middle" />
+                  </p>
                   <p className="text-gray-500 dark:text-gray-400">{word.example_am}</p>
                 </div>
               )}

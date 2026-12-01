@@ -35,6 +35,7 @@ Hosted on a free tier, so the first load after a quiet period can take up to a m
 **Learning**
 - 1,150+ German words (levels A1-B2, 220+ at B2) across 41 topics with Amharic translations, pronunciation in Ge'ez script and bilingual example sentences - including integration-course topics like job applications, official letters, rental, insurance and doctor visits
 - 26 grammar lessons written in Amharic, from A1 to B2 - sentence structure, der/die/das, verb conjugation, Perfekt and Präteritum, Futur I, the imperative, Dativ/Akkusativ, stellen/stehen and legen/liegen, modal and separable verbs, connectors like deshalb and trotzdem, Genitiv, Konjunktiv II, passive voice, relative clauses
+- Audio pronunciation: an **አዳምጥ** button on flashcards, daily review and the vocabulary list reads each word (and example sentences) aloud in German using the browser's built-in speech synthesis
 - Flashcards with a flip animation - mark each word as known or unknown
 - Daily review with spaced repetition (SM-2) - words you get wrong come back sooner, words you know come back later
 - Multiple-choice quizzes in both directions (German → Amharic and Amharic → German), generated fresh on every run
@@ -153,7 +154,7 @@ npm run verify   # test hygiene check, typecheck (incl. tests), all tests, build
 | `server/test/unit/` | 34 | Pure logic: spaced repetition, streaks, quiz generation, validation, JWT config, seed sync diffing |
 | `server/test/api/` | 96 | Every endpoint over HTTP (`supertest` on `createApp()`), asserting status, body and DB rows, plus rate limits and security headers |
 | `server/test/db/` | 26 | Migrations from older schemas (rows and ids kept, lesson slugs backfilled), seed-data integrity, and syncing edited seed entries without losing progress |
-| `client/test/` | 132 | Vitest + Testing Library in jsdom: the API client, session handling, every page (loading, error and retry, 429 and 401 states), layout menu, theme toggle, error boundary, routing, and the Tigrigna/English translations |
+| `client/test/` | 137 | Vitest + Testing Library in jsdom: the API client, session handling, every page (loading, error and retry, 429 and 401 states), layout menu, theme toggle, error boundary, routing, and the Tigrigna/English translations |
 
 Each server test file runs against its own throwaway SQLite file in the OS temp dir; the suite refuses to start if Turso credentials are set. CI runs the same checks with coverage floors.
 
@@ -179,7 +180,7 @@ So that a green run means something: no `.only`/`.skip`/`.todo` or snapshot test
 - [x] API integration tests, including database migrations
 - [x] Tests for the remaining client pages (Flashcards, Review, Dashboard, Vocabulary, Register)
 - [ ] Browser end-to-end tests against the real API
-- [ ] Audio pronunciation for every word
+- [x] Audio pronunciation for every word (browser text-to-speech, German voice)
 - [x] Tigrigna and English interface languages, so the platform serves more of the Horn of Africa community (UI only so far; lesson content is still Amharic)
 - [x] Docker setup for one-command self-hosting
 - [ ] AI grammar coach - ask questions about any German sentence, answered in Amharic

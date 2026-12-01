@@ -7,6 +7,7 @@ import ErrorMessage from '../components/ErrorMessage'
 import { usePageTitle } from '../usePageTitle'
 import type { ReviewWord } from '../types'
 import { useI18n } from '../i18n'
+import SpeakButton from '../components/SpeakButton'
 
 export default function Review() {
   const { t } = useI18n()
@@ -186,6 +187,9 @@ export default function Review() {
               </div>
             </div>
           </button>
+          <div className="flex justify-center mt-4">
+            <SpeakButton text={card.german} />
+          </div>
           <p className="sr-only" aria-live="polite">
             {flipped ? `${card.amharic}${card.pronunciation ? `, ${t('አነባበብ')} ${card.pronunciation}` : ''}` : ''}
           </p>
