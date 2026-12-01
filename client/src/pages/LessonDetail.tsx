@@ -8,8 +8,10 @@ import ErrorMessage from '../components/ErrorMessage'
 import Spinner from '../components/Spinner'
 import { usePageTitle } from '../usePageTitle'
 import type { Lesson, LessonCompletion } from '../types'
+import { useI18n } from '../i18n'
 
 export default function LessonDetail() {
+  const { t } = useI18n()
   const { id } = useParams()
   const { user } = useAuth()
   const [lesson, setLesson] = useState<Lesson | null>(null)
@@ -72,9 +74,9 @@ export default function LessonDetail() {
   if (notFound) {
     return (
       <div className="py-24 text-center">
-        <p className="text-gray-500 dark:text-gray-400 text-lg mb-4">ትምህርቱ አልተገኘም።</p>
+        <p className="text-gray-500 dark:text-gray-400 text-lg mb-4">{t('ትምህርቱ አልተገኘም።')}</p>
         <Link to="/lessons" className="text-blue-700 dark:text-blue-400 font-bold underline">
-          ← ወደ ትምህርቶች ተመለስ
+          {t('← ወደ ትምህርቶች ተመለስ')}
         </Link>
       </div>
     )
@@ -86,7 +88,7 @@ export default function LessonDetail() {
         <ErrorMessage message={error} onRetry={loadLesson} />
         <div className="text-center">
           <Link to="/lessons" className="text-blue-700 dark:text-blue-400 font-bold underline">
-            ← ወደ ትምህርቶች ተመለስ
+            {t('← ወደ ትምህርቶች ተመለስ')}
           </Link>
         </div>
       </div>
@@ -100,7 +102,7 @@ export default function LessonDetail() {
   return (
     <article className="max-w-3xl mx-auto px-6 py-12">
       <Link to="/lessons" className="text-sm font-bold text-blue-700 dark:text-blue-400 hover:underline">
-        ← ወደ ትምህርቶች ተመለስ
+        {t('← ወደ ትምህርቶች ተመለስ')}
       </Link>
 
       <header className="mt-6 mb-10 pb-8 border-b-2 border-gray-200 dark:border-gray-800">
@@ -111,7 +113,7 @@ export default function LessonDetail() {
           <span className="text-blue-700 dark:text-blue-400">{lesson.category}</span>
           {completed && (
             <span className="text-green-600 dark:text-green-400 font-bold text-xs bg-green-50 dark:bg-green-950/40 px-2 py-1 rounded">
-              ✓ ተጠናቋል
+              {t('✓ ተጠናቋል')}
             </span>
           )}
         </div>
@@ -128,18 +130,17 @@ export default function LessonDetail() {
             disabled={saving}
             className="w-full bg-green-600 text-white font-bold py-3.5 rounded-xl hover:bg-green-700 transition cursor-pointer disabled:opacity-50"
           >
-            ✓ ትምህርቱን ጨርሻለሁ
+            {t('✓ ትምህርቱን ጨርሻለሁ')}
           </button>
         )}
         {user && completed && (
           <div className="w-full text-center bg-green-50 dark:bg-green-950/40 border-2 border-green-200 dark:border-green-900 text-green-700 dark:text-green-400 font-bold py-3.5 rounded-xl">
-            ✓ ይህን ትምህርት ጨርሰዋል
+            {t('✓ ይህን ትምህርት ጨርሰዋል')}
           </div>
         )}
         {!user && (
           <p className="text-sm text-gray-500 dark:text-gray-400 bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900 rounded-xl px-4 py-3 text-center">
-            💡 <Link to="/login" className="font-bold text-blue-800 dark:text-blue-300 underline">ከገቡ</Link> ትምህርቱን
-            እንደጨረሱ ምልክት ማድረግ ይችላሉ።
+            💡 <Link to="/login" className="font-bold text-blue-800 dark:text-blue-300 underline">{t('ከገቡ')}</Link> {t('ትምህርቱን እንደጨረሱ ምልክት ማድረግ ይችላሉ።')}
           </p>
         )}
         <div className="flex flex-col sm:flex-row gap-4">
@@ -147,13 +148,13 @@ export default function LessonDetail() {
             to="/flashcards"
             className="flex-1 text-center bg-blue-700 text-white font-bold py-3.5 rounded-xl hover:bg-blue-800 transition"
           >
-            🃏 በካርዶች ይለማመዱ
+            {t('🃏 በካርዶች ይለማመዱ')}
           </Link>
           <Link
             to="/quiz"
             className="flex-1 text-center bg-gray-800 dark:bg-blue-100 text-blue-50 dark:text-gray-900 font-bold py-3.5 rounded-xl hover:bg-gray-700 dark:hover:bg-blue-200 transition"
           >
-            ✏️ ራስዎን ይፈትኑ
+            {t('✏️ ራስዎን ይፈትኑ')}
           </Link>
         </div>
       </footer>

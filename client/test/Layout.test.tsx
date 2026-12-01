@@ -110,4 +110,33 @@ describe('Layout', () => {
     expect(links[0]).toHaveAttribute('aria-current', 'page')
     expect(screen.getAllByRole('link', { name: 'ካርዶች' })[0]).not.toHaveAttribute('aria-current')
   })
+
+  it('switches the navigation and footer to English with the language picker', async () => {
+    mockFetch({})
+    renderLayout()
+    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'የበይነገጽ ቋንቋ' }), 'en')
+
+    expect(screen.getByRole('link', { name: 'Flashcards' })).toHaveAttribute('href', '/flashcards')
+    expect(screen.getByRole('link', { name: 'Log in' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Skip to content' })).toBeInTheDocument()
+    expect(screen.getByText(/All rights reserved\./)).toBeInTheDocument()
+    expect(document.documentElement.lang).toBe('en')
+  })
+
+  it('shows the saved language straight away, in Tigrigna', () => {
+    localStorage.setItem('lang', 'ti')
+    mockFetch({})
+    renderLayout()
+    expect(screen.getByRole('link', { name: 'ካርዲታት' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'እቶ' })).toBeInTheDocument()
+  })
+
+  it('highlights the dashboard link on the dashboard page for a signed-in user', async () => {
+    setToken('t')
+    mockFetch({ 'GET /api/auth/me': { body: { user: testUser } } })
+    renderLayout('/dashboard')
+    const link = await screen.findByRole('link', { name: 'ዳሽቦርድ' })
+    expect(link).toHaveClass('font-bold')
+    expect(link).toHaveAttribute('aria-current', 'page')
+  })
 })

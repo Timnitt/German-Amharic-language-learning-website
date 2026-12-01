@@ -5,10 +5,12 @@ import { useAuth } from '../AuthContext'
 import Spinner from '../components/Spinner'
 import { usePageTitle } from '../usePageTitle'
 import type { QuizQuestion, Level } from '../types'
+import { useI18n } from '../i18n'
 
 type Phase = 'setup' | 'loading' | 'playing' | 'finished'
 
 export default function Quiz() {
+  const { t } = useI18n()
   usePageTitle('የቃላት ፈተና')
   const { user } = useAuth()
   const [phase, setPhase] = useState<Phase>('setup')
@@ -74,13 +76,13 @@ export default function Quiz() {
   if (phase === 'setup') {
     return (
       <div className="max-w-xl mx-auto px-6 py-16 text-center">
-        <h1 className="text-3xl font-black text-gray-900 dark:text-gray-100 mb-3">የቃላት ፈተና</h1>
+        <h1 className="text-3xl font-black text-gray-900 dark:text-gray-100 mb-3">{t('የቃላት ፈተና')}</h1>
         <p className="text-gray-500 dark:text-gray-400 font-medium mb-10">
-          10 የምርጫ ጥያቄዎች — ጀርመንኛ ወደ አማርኛ እና አማርኛ ወደ ጀርመንኛ።
+          {t('10 የምርጫ ጥያቄዎች — ጀርመንኛ ወደ አማርኛ እና አማርኛ ወደ ጀርመንኛ።')}
         </p>
 
         <div className="bg-paper dark:bg-night-raised border-2 border-gray-300 dark:border-gray-700 handwritten-border p-8">
-          <p className="font-bold text-gray-700 dark:text-gray-300 mb-4">ደረጃ ይምረጡ፦</p>
+          <p className="font-bold text-gray-700 dark:text-gray-300 mb-4">{t('ደረጃ ይምረጡ፦')}</p>
           <div className="flex justify-center gap-3 mb-8">
             {(['A1', 'A2', 'B1', 'B2'] as Level[]).map((l) => (
               <button
@@ -100,12 +102,12 @@ export default function Quiz() {
             onClick={start}
             className="w-full bg-blue-700 text-white font-bold text-lg py-4 rounded-xl hover:bg-blue-800 transition cursor-pointer"
           >
-            ፈተናውን ጀምር
+            {t('ፈተናውን ጀምር')}
           </button>
-          {error && <p className="mt-4 text-red-600 dark:text-red-400 text-sm">{error}</p>}
+          {error && <p className="mt-4 text-red-600 dark:text-red-400 text-sm">{t(error)}</p>}
           {!user && (
             <p className="mt-6 text-sm text-gray-500 dark:text-gray-400">
-              💡 ውጤትዎ እንዲመዘገብ <Link to="/login" className="font-bold text-blue-800 dark:text-blue-300 underline">ይግቡ</Link>።
+              💡 {t('ውጤትዎ እንዲመዘገብ')} <Link to="/login" className="font-bold text-blue-800 dark:text-blue-300 underline">{t('ይግቡ')}</Link>።
             </p>
           )}
         </div>
@@ -119,24 +121,24 @@ export default function Quiz() {
       <div className="max-w-xl mx-auto px-6 py-16 text-center">
         <div className="bg-paper dark:bg-night-raised border-2 border-gray-300 dark:border-gray-700 handwritten-border p-10">
           <div className="text-5xl mb-4">{pct >= 80 ? '🏆' : pct >= 50 ? '👏' : '💪'}</div>
-          <h1 className="text-3xl font-black text-gray-900 dark:text-gray-100 mb-2">ውጤትዎ</h1>
+          <h1 className="text-3xl font-black text-gray-900 dark:text-gray-100 mb-2">{t('ውጤትዎ')}</h1>
           <p className="text-6xl font-black text-blue-700 dark:text-blue-400 my-6">
             {score}/{questions.length}
           </p>
           <p className="text-gray-600 dark:text-gray-300 mb-8 text-lg">
-            {pct >= 80 ? 'እጅግ በጣም ጥሩ! (Sehr gut!)' : pct >= 50 ? 'ጥሩ ሙከራ! መለማመዱን ይቀጥሉ።' : 'ተስፋ አይቁረጡ — ፍላሽ ካርዶችን ይለማመዱ!'}
+            {pct >= 80 ? t('እጅግ በጣም ጥሩ! (Sehr gut!)') : pct >= 50 ? t('ጥሩ ሙከራ! መለማመዱን ይቀጥሉ።') : t('ተስፋ አይቁረጡ — ፍላሽ ካርዶችን ይለማመዱ!')}
           </p>
           {saveFailed && (
             <div
               role="alert"
               className="mb-6 bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800 rounded-xl px-4 py-3 text-sm text-amber-800 dark:text-amber-300"
             >
-              ውጤቱ አልተቀመጠም።{' '}
+              {t('ውጤቱ አልተቀመጠም።')}{' '}
               <button
                 onClick={() => saveResult(score)}
                 className="font-bold underline cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 rounded"
               >
-                እንደገና ለማስቀመጥ ይሞክሩ
+                {t('እንደገና ለማስቀመጥ ይሞክሩ')}
               </button>
             </div>
           )}
@@ -145,14 +147,14 @@ export default function Quiz() {
               onClick={() => setPhase('setup')}
               className="bg-blue-700 text-white font-bold px-6 py-3 rounded-xl hover:bg-blue-800 transition cursor-pointer"
             >
-              እንደገና ይሞክሩ
+              {t('እንደገና ይሞክሩ')}
             </button>
             {user && (
               <Link
                 to="/dashboard"
                 className="bg-gray-800 dark:bg-blue-100 text-blue-50 dark:text-gray-900 font-bold px-6 py-3 rounded-xl hover:bg-gray-700 dark:hover:bg-blue-200 transition"
               >
-                ዳሽቦርድ ይመልከቱ
+                {t('ዳሽቦርድ ይመልከቱ')}
               </Link>
             )}
           </div>
@@ -165,9 +167,9 @@ export default function Quiz() {
     <div className="max-w-xl mx-auto px-6 py-12">
       <div className="flex justify-between items-center mb-6 text-sm font-bold text-gray-500 dark:text-gray-400">
         <span>
-          ጥያቄ {index + 1} / {questions.length}
+          {t('ጥያቄ {n} / {total}', { n: index + 1, total: questions.length })}
         </span>
-        <span>ነጥብ፦ {score}</span>
+        <span>{t('ነጥብ፦')} {score}</span>
       </div>
       <div className="h-2 bg-gray-200 dark:bg-gray-800 rounded-full mb-8 overflow-hidden">
         <div
@@ -178,7 +180,7 @@ export default function Quiz() {
 
       <div className="bg-paper dark:bg-night-raised border-2 border-gray-300 dark:border-gray-700 handwritten-border p-8 mb-6 text-center">
         <span className="text-xs font-bold uppercase tracking-widest text-blue-700 dark:text-blue-400">
-          {question.direction === 'de-am' ? 'ወደ አማርኛ ተርጉም' : 'ወደ ጀርመንኛ ተርጉም'}
+          {question.direction === 'de-am' ? t('ወደ አማርኛ ተርጉም') : t('ወደ ጀርመንኛ ተርጉም')}
         </span>
         <h2 className="text-4xl font-black text-gray-900 dark:text-gray-100 mt-3">{question.prompt}</h2>
       </div>
@@ -212,11 +214,11 @@ export default function Quiz() {
       </div>
 
       <p className="sr-only" role="status" aria-live="assertive">
-        {selected !== null ? (selected === question.answer ? 'ትክክል' : 'ስህተት') : ''}
+        {selected !== null ? (selected === question.answer ? t('ትክክል') : t('ስህተት')) : ''}
       </p>
 
       {selected !== null && question.example && (
-        <p className="mt-6 text-center text-gray-500 dark:text-gray-400 italic">ምሳሌ፦ „{question.example}“</p>
+        <p className="mt-6 text-center text-gray-500 dark:text-gray-400 italic">{t('ምሳሌ፦')} „{question.example}“</p>
       )}
     </div>
   )

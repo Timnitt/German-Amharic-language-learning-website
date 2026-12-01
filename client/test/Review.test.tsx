@@ -116,4 +116,12 @@ describe('Review', () => {
     await waitFor(() => expect(screen.getByTestId('location')).toHaveTextContent('/login'))
     expect(localStorage.getItem('ga_token')).toBeNull()
   })
+
+  it('announces the pronunciation with the translation when the word has one', async () => {
+    loggedIn({ body: { items: [{ ...queue[0], pronunciation: 'ሃውስ' }], total: 1 } })
+    renderReview()
+    await userEvent.click(await screen.findByRole('button', { name: 'መልሱን ለማየት ካርዱን ይገልብጡ' }))
+    expect(screen.getByText('አነባበብ፦', { exact: false, selector: 'span' })).toHaveTextContent('አነባበብ፦ ሃውስ')
+    expect(document.querySelector('p.sr-only')).toHaveTextContent('ቤት, አነባበብ ሃውስ')
+  })
 })

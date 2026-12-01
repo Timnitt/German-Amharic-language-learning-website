@@ -4,6 +4,7 @@ import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { vi } from 'vitest'
 import { AuthProvider } from '../src/AuthContext'
 import type { User, VocabEntry } from '../src/types'
+import { LanguageProvider } from '../src/i18n'
 
 export const testUser: User = { id: 1, name: 'Abebe Kebede', email: 'a@example.com', createdAt: '2026-01-01' }
 
@@ -96,13 +97,15 @@ function LocationProbe() {
 export function renderPage(ui: ReactElement, { url = '/', path = '/' }: { url?: string; path?: string } = {}) {
   return render(
     <MemoryRouter initialEntries={[url]}>
-      <AuthProvider>
-        <Routes>
-          <Route path={path} element={ui} />
-          <Route path="*" element={null} />
-        </Routes>
-        <LocationProbe />
-      </AuthProvider>
+      <LanguageProvider>
+        <AuthProvider>
+          <Routes>
+            <Route path={path} element={ui} />
+            <Route path="*" element={null} />
+          </Routes>
+          <LocationProbe />
+        </AuthProvider>
+      </LanguageProvider>
     </MemoryRouter>,
   )
 }

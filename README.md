@@ -38,6 +38,7 @@ Hosted on a free tier, so the first load after a quiet period can take up to a m
 - Flashcards with a flip animation - mark each word as known or unknown
 - Daily review with spaced repetition (SM-2) - words you get wrong come back sooner, words you know come back later
 - Multiple-choice quizzes in both directions (German → Amharic and Amharic → German), generated fresh on every run
+- Interface in Amharic, Tigrigna or English: pick the language in the header and the choice is remembered (lesson text and word translations stay Amharic; the Tigrigna strings are a first draft awaiting review by a native speaker)
 - Light and dark mode
 
 **Tracking**
@@ -150,9 +151,9 @@ npm run verify   # test hygiene check, typecheck (incl. tests), all tests, build
 | Where | Tests | What |
 |---|---|---|
 | `server/test/unit/` | 34 | Pure logic: spaced repetition, streaks, quiz generation, validation, JWT config, seed sync diffing |
-| `server/test/api/` | 84 | Every endpoint over HTTP (`supertest` on `createApp()`), asserting status, body and DB rows, plus rate limits and security headers |
+| `server/test/api/` | 96 | Every endpoint over HTTP (`supertest` on `createApp()`), asserting status, body and DB rows, plus rate limits and security headers |
 | `server/test/db/` | 26 | Migrations from older schemas (rows and ids kept, lesson slugs backfilled), seed-data integrity, and syncing edited seed entries without losing progress |
-| `client/test/` | 101 | Vitest + Testing Library in jsdom: the API client, session handling, every page (loading, error and retry, 429 and 401 states), layout menu, theme toggle, error boundary and routing |
+| `client/test/` | 132 | Vitest + Testing Library in jsdom: the API client, session handling, every page (loading, error and retry, 429 and 401 states), layout menu, theme toggle, error boundary, routing, and the Tigrigna/English translations |
 
 Each server test file runs against its own throwaway SQLite file in the OS temp dir; the suite refuses to start if Turso credentials are set. CI runs the same checks with coverage floors.
 
@@ -179,7 +180,7 @@ So that a green run means something: no `.only`/`.skip`/`.todo` or snapshot test
 - [x] Tests for the remaining client pages (Flashcards, Review, Dashboard, Vocabulary, Register)
 - [ ] Browser end-to-end tests against the real API
 - [ ] Audio pronunciation for every word
-- [ ] Tigrigna and English interface languages, so the platform serves more of the Horn of Africa community
+- [x] Tigrigna and English interface languages, so the platform serves more of the Horn of Africa community (UI only so far; lesson content is still Amharic)
 - [x] Docker setup for one-command self-hosting
 - [ ] AI grammar coach - ask questions about any German sentence, answered in Amharic
 

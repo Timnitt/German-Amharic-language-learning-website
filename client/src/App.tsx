@@ -5,6 +5,7 @@ import Layout from './components/Layout'
 import ErrorBoundary from './components/ErrorBoundary'
 import Spinner from './components/Spinner'
 import Home from './pages/Home'
+import { useI18n } from './i18n'
 
 // Home loads eagerly (it's the landing page); the rest are code-split so each route
 // only pulls its own chunk. They load under the same-origin CSP as /assets/*.js.
@@ -21,8 +22,9 @@ const NotFound = lazy(() => import('./pages/NotFound'))
 
 function RequireAuth({ children }: { children: ReactNode }) {
   const { user, loading } = useAuth()
+  const { t } = useI18n()
   if (loading) {
-    return <div className="py-24 text-center text-gray-400 dark:text-gray-400 text-lg">በመጫን ላይ…</div>
+    return <div className="py-24 text-center text-gray-400 dark:text-gray-400 text-lg">{t('በመጫን ላይ…')}</div>
   }
   if (!user) return <Navigate to="/login" replace />
   return <>{children}</>

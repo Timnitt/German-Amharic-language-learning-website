@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useI18n } from '../i18n'
 
 interface SpinnerProps {
   /** Main loading message (Amharic). */
@@ -16,6 +17,7 @@ export default function Spinner({
   slowMessage = 'አገልጋዩ ከእንቅልፉ እየነቃ ሊሆን ይችላል — እባክዎ ትንሽ ይጠብቁ…',
   slowAfterMs = 5000,
 }: SpinnerProps) {
+  const { t } = useI18n()
   const [slow, setSlow] = useState(false)
 
   useEffect(() => {
@@ -29,8 +31,8 @@ export default function Spinner({
         aria-hidden="true"
         className="h-10 w-10 rounded-full border-4 border-gray-200 border-t-blue-600 dark:border-gray-700 dark:border-t-blue-400 motion-safe:animate-spin"
       />
-      <span className="text-gray-500 dark:text-gray-400 text-lg">{message}</span>
-      {slow && <span className="text-gray-400 dark:text-gray-500 text-sm max-w-xs">{slowMessage}</span>}
+      <span className="text-gray-500 dark:text-gray-400 text-lg">{t(message)}</span>
+      {slow && <span className="text-gray-400 dark:text-gray-500 text-sm max-w-xs">{t(slowMessage)}</span>}
     </div>
   )
 }

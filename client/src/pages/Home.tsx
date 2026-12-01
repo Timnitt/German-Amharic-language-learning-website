@@ -4,6 +4,7 @@ import { api } from '../api'
 import { useAuth } from '../AuthContext'
 import { usePageTitle } from '../usePageTitle'
 import type { VocabMeta, DashboardStats } from '../types'
+import { useI18n } from '../i18n'
 
 const features = [
   {
@@ -44,6 +45,7 @@ const features = [
 ]
 
 export default function Home() {
+  const { t } = useI18n()
   usePageTitle('')
   const { user } = useAuth()
   const [meta, setMeta] = useState<VocabMeta | null>(null)
@@ -68,7 +70,7 @@ export default function Home() {
           className="block bg-amber-50 dark:bg-amber-950/40 border-b-2 border-amber-200 dark:border-amber-900 px-6 py-3 text-center hover:bg-amber-100 dark:hover:bg-amber-950/60 transition"
         >
           <span className="font-bold text-amber-800 dark:text-amber-300">
-            🔥 {dueCount} ቃላት ለዛሬ ክለሳ ይጠብቃሉ — አሁን ይጀምሩ →
+            {t('🔥 {n} ቃላት ለዛሬ ክለሳ ይጠብቃሉ — አሁን ይጀምሩ →', { n: dueCount })}
           </span>
         </Link>
       )}
@@ -87,28 +89,28 @@ export default function Home() {
         />
         <div className="relative max-w-4xl mx-auto text-center px-6 py-20">
         <span className="inline-block bg-blue-100 dark:bg-blue-950 text-blue-900 dark:text-blue-200 font-semibold px-4 py-1.5 rounded-full text-xs uppercase tracking-wider mb-4 handwritten-border border border-blue-200 dark:border-blue-900">
-          የቋንቋ መማሪያ መድረክ
+          {t('የቋንቋ መማሪያ መድረክ')}
         </span>
         <h1 className="text-4xl sm:text-6xl font-black text-gray-900 dark:text-gray-100 tracking-tight mb-6 leading-tight">
-          የጀርመንኛ ቋንቋ በቀላሉ ይማሩ!
+          {t('የጀርመንኛ ቋንቋ በቀላሉ ይማሩ!')}
         </h1>
         <p className="text-xl text-gray-600 dark:text-gray-300 max-w-xl mx-auto mb-10 leading-relaxed font-medium">
-          የቃላት ዝርዝር፣ ፍላሽ ካርዶች፣ ፈተናዎች እና የሰዋስው ትምህርቶች — ሁሉም በአማርኛ ማብራሪያ።
-          {totalWords ? ` አሁን ${totalWords} ቃላት ይገኛሉ።` : ''}
+          {t('የቃላት ዝርዝር፣ ፍላሽ ካርዶች፣ ፈተናዎች እና የሰዋስው ትምህርቶች — ሁሉም በአማርኛ ማብራሪያ።')}
+          {totalWords ? ` ${t('አሁን {n} ቃላት ይገኛሉ።', { n: totalWords })}` : ''}
         </p>
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Link
             to="/flashcards"
             className="bg-blue-700 text-white font-bold text-lg px-8 py-4 rounded-xl shadow-md hover:bg-blue-800 transition-all transform hover:-translate-y-0.5 inline-block border-2 border-gray-900/10"
           >
-            መማር ይጀምሩ
+            {t('መማር ይጀምሩ')}
           </Link>
           {!user && (
             <Link
               to="/register"
               className="bg-gray-800 dark:bg-blue-100 text-blue-50 dark:text-gray-900 font-bold text-lg px-8 py-4 rounded-xl shadow-md hover:bg-gray-700 dark:hover:bg-blue-200 transition-all transform hover:-translate-y-0.5 inline-block"
             >
-              ነፃ መለያ ይክፈቱ
+              {t('ነፃ መለያ ይክፈቱ')}
             </Link>
           )}
         </div>
@@ -118,9 +120,9 @@ export default function Home() {
       <section className="bg-gray-100/60 dark:bg-night-raised/50 border-t-2 border-b-2 border-gray-200/40 dark:border-gray-800 py-20">
         <div className="max-w-5xl mx-auto px-6">
           <div className="text-center md:text-left mb-12">
-            <h2 className="text-3xl font-black text-gray-900 dark:text-gray-100 mb-2">ምን ይማራሉ?</h2>
+            <h2 className="text-3xl font-black text-gray-900 dark:text-gray-100 mb-2">{t('ምን ይማራሉ?')}</h2>
             <p className="text-gray-500 dark:text-gray-400 font-medium">
-              ለአማርኛ ተናጋሪዎች ተብሎ የተዘጋጀ ሙሉ የመማሪያ መድረክ።
+              {t('ለአማርኛ ተናጋሪዎች ተብሎ የተዘጋጀ ሙሉ የመማሪያ መድረክ።')}
             </p>
           </div>
 
@@ -133,12 +135,12 @@ export default function Home() {
               >
                 <div className="flex justify-between items-start mb-4">
                   <span className="text-xs font-bold uppercase tracking-widest text-blue-700 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 px-2 py-1 rounded">
-                    {f.tag}
+                    {t(f.tag)}
                   </span>
                   <span className="text-2xl">{f.emoji}</span>
                 </div>
-                <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-2">{f.title}</h3>
-                <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">{f.text}</p>
+                <h3 className="text-xl font-bold text-gray-900 dark:text-gray-100 mb-2">{t(f.title)}</h3>
+                <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">{t(f.text)}</p>
               </Link>
             ))}
           </div>
@@ -147,12 +149,12 @@ export default function Home() {
 
       {meta && (
         <section className="max-w-4xl mx-auto px-6 py-16 text-center">
-          <h2 className="text-2xl font-black text-gray-900 dark:text-gray-100 mb-8">የቃላት ብዛት በደረጃ</h2>
+          <h2 className="text-2xl font-black text-gray-900 dark:text-gray-100 mb-8">{t('የቃላት ብዛት በደረጃ')}</h2>
           <div className="grid grid-cols-3 gap-4 max-w-lg mx-auto">
             {meta.levels.map((level) => (
               <div key={level} className="bg-blue-50 dark:bg-blue-950/40 border-2 border-blue-200 dark:border-blue-900 handwritten-border p-4">
                 <div className="text-3xl font-black text-blue-800 dark:text-blue-300">{meta.counts[level] ?? 0}</div>
-                <div className="text-sm font-semibold text-gray-600 dark:text-gray-300 mt-1">{level} ደረጃ</div>
+                <div className="text-sm font-semibold text-gray-600 dark:text-gray-300 mt-1">{t('{level} ደረጃ', { level })}</div>
               </div>
             ))}
           </div>

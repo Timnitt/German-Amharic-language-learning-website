@@ -4,6 +4,7 @@ import Spinner from '../components/Spinner'
 import ErrorMessage from '../components/ErrorMessage'
 import { usePageTitle } from '../usePageTitle'
 import type { VocabEntry, VocabMeta } from '../types'
+import { useI18n } from '../i18n'
 
 const categoryLabels: Record<string, string> = {
   greetings: 'ሰላምታ',
@@ -52,6 +53,7 @@ const categoryLabels: Record<string, string> = {
 const PAGE_SIZE = 30
 
 export default function Vocabulary() {
+  const { t } = useI18n()
   usePageTitle('የቃላት ዝርዝር')
   const [meta, setMeta] = useState<VocabMeta | null>(null)
   const [items, setItems] = useState<VocabEntry[]>([])
@@ -107,9 +109,9 @@ export default function Vocabulary() {
   return (
     <div className="max-w-5xl mx-auto px-6 py-12">
       <div className="mb-10">
-        <h1 className="text-3xl font-black text-gray-900 dark:text-gray-100 mb-2">የቃላት ዝርዝር</h1>
+        <h1 className="text-3xl font-black text-gray-900 dark:text-gray-100 mb-2">{t('የቃላት ዝርዝር')}</h1>
         <p className="text-gray-500 dark:text-gray-400 font-medium">
-          የጀርመንኛ ቃላት ከአማርኛ ትርጉም እና አነባበብ ጋር።
+          {t('የጀርመንኛ ቃላት ከአማርኛ ትርጉም እና አነባበብ ጋር።')}
         </p>
       </div>
 
@@ -118,17 +120,17 @@ export default function Vocabulary() {
           type="search"
           value={search}
           onChange={(e) => changeFilter(setSearch, e.target.value)}
-          placeholder="ቃል ይፈልጉ… (ጀርመንኛ ወይም አማርኛ)"
-          aria-label="ቃል ይፈልጉ"
+          placeholder={t('ቃል ይፈልጉ… (ጀርመንኛ ወይም አማርኛ)')}
+          aria-label={t('ቃል ይፈልጉ')}
           className="flex-1 border-2 border-gray-300 dark:border-gray-700 rounded-xl px-4 py-2.5 bg-white dark:bg-night focus:outline-none focus:border-blue-600"
         />
         <select
           value={level}
           onChange={(e) => changeFilter(setLevel, e.target.value)}
-          aria-label="በደረጃ ያጣሩ"
+          aria-label={t('በደረጃ ያጣሩ')}
           className="border-2 border-gray-300 dark:border-gray-700 rounded-xl px-4 py-2.5 bg-white dark:bg-night focus:outline-none focus:border-blue-600 cursor-pointer"
         >
-          <option value="">ሁሉም ደረጃ</option>
+          <option value="">{t('ሁሉም ደረጃ')}</option>
           {meta?.levels.map((l) => (
             <option key={l} value={l}>
               {l}
@@ -138,13 +140,13 @@ export default function Vocabulary() {
         <select
           value={category}
           onChange={(e) => changeFilter(setCategory, e.target.value)}
-          aria-label="በምድብ ያጣሩ"
+          aria-label={t('በምድብ ያጣሩ')}
           className="border-2 border-gray-300 dark:border-gray-700 rounded-xl px-4 py-2.5 bg-white dark:bg-night focus:outline-none focus:border-blue-600 cursor-pointer"
         >
-          <option value="">ሁሉም ምድብ</option>
+          <option value="">{t('ሁሉም ምድብ')}</option>
           {meta?.categories.map((c) => (
             <option key={c} value={c}>
-              {categoryLabels[c] ?? c}
+              {categoryLabels[c] ? t(categoryLabels[c]) : c}
             </option>
           ))}
         </select>
@@ -155,7 +157,7 @@ export default function Vocabulary() {
       ) : error ? (
         <ErrorMessage message={error} onRetry={() => setReload((n) => n + 1)} />
       ) : items.length === 0 ? (
-        <div className="py-16 text-center text-gray-400 dark:text-gray-400 text-lg">ምንም ቃል አልተገኘም።</div>
+        <div className="py-16 text-center text-gray-400 dark:text-gray-400 text-lg">{t('ምንም ቃል አልተገኘም።')}</div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {items.map((word) => (
@@ -168,7 +170,7 @@ export default function Vocabulary() {
                   <div className="text-xl font-bold text-gray-900 dark:text-gray-100">{word.german}</div>
                   <div className="text-lg text-blue-800 dark:text-blue-300 font-semibold">{word.amharic}</div>
                   {word.pronunciation && (
-                    <div className="text-sm text-gray-400 dark:text-gray-400">አነባበብ፦ {word.pronunciation}</div>
+                    <div className="text-sm text-gray-400 dark:text-gray-400">{t('አነባበብ፦')} {word.pronunciation}</div>
                   )}
                 </div>
                 <div className="flex flex-col items-end gap-1">
@@ -176,7 +178,7 @@ export default function Vocabulary() {
                     {word.level}
                   </span>
                   <span className="text-xs font-semibold text-blue-700 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 px-2 py-0.5 rounded">
-                    {categoryLabels[word.category] ?? word.category}
+                    {categoryLabels[word.category] ? t(categoryLabels[word.category]) : word.category}
                   </span>
                 </div>
               </div>
@@ -192,17 +194,17 @@ export default function Vocabulary() {
       )}
 
       {!loading && !error && pages > 1 && (
-        <nav aria-label="ገጾች" className="mt-8 flex items-center justify-center gap-4">
+        <nav aria-label={t('ገጾች')} className="mt-8 flex items-center justify-center gap-4">
           <button
             type="button"
             onClick={() => setPage((p) => Math.max(1, p - 1))}
             disabled={page <= 1}
             className="rounded-xl border-2 border-gray-300 dark:border-gray-700 px-4 py-2 font-bold hover:bg-gray-100 dark:hover:bg-gray-800 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
           >
-            ← ቀዳሚ
+            {t('← ቀዳሚ')}
           </button>
           <span aria-live="polite" className="text-gray-600 dark:text-gray-400">
-            ገጽ {page} / {pages} · {total} ቃላት
+            {t('ገጽ {page} / {pages} · {total} ቃላት', { page, pages, total })}
           </span>
           <button
             type="button"
@@ -210,7 +212,7 @@ export default function Vocabulary() {
             disabled={page >= pages}
             className="rounded-xl border-2 border-gray-300 dark:border-gray-700 px-4 py-2 font-bold hover:bg-gray-100 dark:hover:bg-gray-800 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
           >
-            ቀጣይ →
+            {t('ቀጣይ →')}
           </button>
         </nav>
       )}
